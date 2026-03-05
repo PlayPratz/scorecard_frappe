@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-03-03 23:28:07.053835",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "players_section",
+  "title",
+  "match",
+  "innings",
+  "over",
+  "over_index",
+  "ball_index",
+  "timestamp",
+  "column_break_xuoc",
+  "bowler_score",
+  "bowler",
+  "batter_score",
+  "batter",
+  "non_striker",
+  "fielder",
+  "scoring_section",
+  "runs_scored",
+  "is_boundary",
+  "bowling_extra",
+  "batting_extra",
+  "wicket",
+  "column_break_zrkc",
+  "total_runs",
+  "bowler_runs",
+  "batter_runs",
+  "section_break_xghv",
+  "comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "players_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "bowler_score.player",
+   "fieldname": "bowler",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bowler",
+   "options": "Player",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batter_score.player",
+   "fieldname": "batter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Batter (Striker)",
+   "options": "Player",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "non_striker",
+   "fieldtype": "Link",
+   "label": "Non-Striker",
+   "options": "Player"
+  },
+  {
+   "fetch_from": "innings.match",
+   "fieldname": "match",
+   "fieldtype": "Link",
+   "label": "Match",
+   "options": "Match",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "innings",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Innings",
+   "options": "Innings",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_xuoc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scoring_section",
+   "fieldtype": "Section Break",
+   "label": "Scoring"
+  },
+  {
+   "fieldname": "runs_scored",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Runs Scored",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_zrkc",
+   "fieldtype": "Column Break",
+   "is_virtual": 1
+  },
+  {
+   "fieldname": "batter_runs",
+   "fieldtype": "Int",
+   "is_virtual": 1,
+   "label": "Batter Runs",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "bowler_runs",
+   "fieldtype": "Int",
+   "is_virtual": 1,
+   "label": "Bowler Runs",
+   "non_negative": 1
+  },
+  {
+   "description": "Total runs awarded to the batting team",
+   "fieldname": "total_runs",
+   "fieldtype": "Int",
+   "in_standard_filter": 1,
+   "is_virtual": 1,
+   "label": "Total Runs",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "bowling_extra",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bowling Extra",
+   "options": "\nNo Ball\nWide"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_boundary",
+   "fieldtype": "Check",
+   "label": "Boundary"
+  },
+  {
+   "fieldname": "batting_extra",
+   "fieldtype": "Select",
+   "label": "Batting Extra",
+   "options": "\nBye\nLeg Bye"
+  },
+  {
+   "fieldname": "fielder",
+   "fieldtype": "Link",
+   "label": "Fielder",
+   "options": "Player"
+  },
+  {
+   "fieldname": "over_index",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Over Index",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "ball_index",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Ball Index",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "over",
+   "fieldtype": "Link",
+   "label": "Over",
+   "options": "Over",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_xghv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Long Text",
+   "label": "Comments"
+  },
+  {
+   "fetch_from": "innings.bowler_score",
+   "fieldname": "bowler_score",
+   "fieldtype": "Link",
+   "label": "Bowler Score",
+   "options": "Bowler Score",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "batter_score",
+   "fieldtype": "Link",
+   "label": "Batter Score",
+   "options": "Batter Score",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "timestamp",
+   "fieldtype": "Datetime",
+   "label": "Timestamp"
+  },
+  {
+   "fieldname": "wicket",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Wicket",
+   "options": "Wicket"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-05 20:12:07.332899",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Ball",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

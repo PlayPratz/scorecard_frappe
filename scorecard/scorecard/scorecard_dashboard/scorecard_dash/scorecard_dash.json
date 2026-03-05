@@ -1,0 +1,22 @@
+{
+ "cards": [
+  {}
+ ],
+ "charts": [
+  {
+   "width": "Half"
+  }
+ ],
+ "creation": "2026-03-04 12:12:48.842757",
+ "dashboard_name": "Scorecard Dash",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 1,
+ "is_standard": 1,
+ "modified": "2026-03-04 12:12:48.842757",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Scorecard Dash",
+ "owner": "Administrator"
+}

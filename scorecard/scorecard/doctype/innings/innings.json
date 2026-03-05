@@ -1,0 +1,272 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-03 23:23:22.338328",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "match",
+  "innings_number",
+  "title",
+  "format",
+  "column_break_gfhn",
+  "over_limit",
+  "balls_per_over",
+  "scoring_section",
+  "score_column",
+  "runs",
+  "wickets",
+  "overs_bowled",
+  "over_balls_bowled",
+  "players_column",
+  "bowler_score",
+  "batter_1_score",
+  "batter_2_score",
+  "striker_slot",
+  "striker_score",
+  "extras_column",
+  "extras_no_balls",
+  "extras_wides",
+  "extras_byes",
+  "extras_leg_byes",
+  "extras_penalties",
+  "section_break_ckoj",
+  "overs_to_bowl"
+ ],
+ "fields": [
+  {
+   "fieldname": "match",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Match",
+   "options": "Match",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "match.balls_per_over",
+   "fieldname": "balls_per_over",
+   "fieldtype": "Int",
+   "label": "Balls Per Over",
+   "non_negative": 1,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "match.overs_per_innings",
+   "fieldname": "over_limit",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Over Limit",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_ckoj",
+   "fieldtype": "Section Break",
+   "label": "Future"
+  },
+  {
+   "fieldname": "overs_to_bowl",
+   "fieldtype": "Int",
+   "label": "Overs To Bowl",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "scoring_section",
+   "fieldtype": "Section Break",
+   "label": "Scoring"
+  },
+  {
+   "default": "0",
+   "fieldname": "runs",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Runs",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wickets",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Wickets",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "overs_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Overs Bowled",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "over_balls_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Over Balls Bowled",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "match.format",
+   "fieldname": "format",
+   "fieldtype": "Read Only",
+   "label": "Format",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "innings_number",
+   "fieldtype": "Int",
+   "label": "Innings Number",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title"
+  },
+  {
+   "fieldname": "batter_1_score",
+   "fieldtype": "Link",
+   "label": "Batter 1 Score",
+   "options": "Batter Score"
+  },
+  {
+   "fieldname": "batter_2_score",
+   "fieldtype": "Link",
+   "label": "Batter 2 Score",
+   "options": "Batter Score"
+  },
+  {
+   "fieldname": "bowler_score",
+   "fieldtype": "Link",
+   "label": "Bowler Score",
+   "options": "Bowler Score"
+  },
+  {
+   "default": "1",
+   "fieldname": "striker_slot",
+   "fieldtype": "Select",
+   "label": "Striker Slot",
+   "non_negative": 1,
+   "options": "1\n2"
+  },
+  {
+   "fieldname": "extras_column",
+   "fieldtype": "Column Break",
+   "label": "Extras"
+  },
+  {
+   "default": "0",
+   "fieldname": "extras_no_balls",
+   "fieldtype": "Int",
+   "label": "No Balls",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "extras_wides",
+   "fieldtype": "Int",
+   "label": "Wides",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "extras_byes",
+   "fieldtype": "Int",
+   "label": "Byes",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "extras_leg_byes",
+   "fieldtype": "Int",
+   "label": "Leg Byes",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "extras_penalties",
+   "fieldtype": "Int",
+   "label": "Penalties",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "score_column",
+   "fieldtype": "Column Break",
+   "label": "Score"
+  },
+  {
+   "fieldname": "players_column",
+   "fieldtype": "Column Break",
+   "label": "Players"
+  },
+  {
+   "fieldname": "column_break_gfhn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "striker_score",
+   "fieldtype": "Read Only",
+   "is_virtual": 1,
+   "label": "Striker Score"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Ball",
+   "link_fieldname": "innings"
+  },
+  {
+   "link_doctype": "Bowler Score",
+   "link_fieldname": "innings"
+  },
+  {
+   "link_doctype": "Batter Score",
+   "link_fieldname": "innings"
+  }
+ ],
+ "modified": "2026-03-05 19:08:20.360750",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Innings",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

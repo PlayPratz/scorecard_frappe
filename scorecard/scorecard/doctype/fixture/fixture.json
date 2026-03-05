@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-05 01:10:32.595696",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "description",
+  "format",
+  "venue",
+  "starts_at",
+  "stage",
+  "column_break_ryys",
+  "overs_per_innings",
+  "balls_per_over",
+  "no_ball_penalty",
+  "wide_penalty",
+  "days_in_match",
+  "professional_section",
+  "team_1",
+  "column_break_jbij",
+  "team_2",
+  "section_break_dvin",
+  "tournament_group",
+  "tournament_phase",
+  "tournament",
+  "tournament_match_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title"
+  },
+  {
+   "fieldname": "format",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Format",
+   "options": "Limited Overs\nUnlimited Overs",
+   "reqd": 1
+  },
+  {
+   "fieldname": "venue",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Venue",
+   "options": "Venue",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "starts_at",
+   "fieldtype": "Datetime",
+   "label": "Starts At"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage"
+  },
+  {
+   "fieldname": "column_break_ryys",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.format == 'Limited Overs';",
+   "fieldname": "overs_per_innings",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Overs Per Innings",
+   "mandatory_depends_on": "eval:doc.format == 'Limited Overs';",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "6",
+   "fieldname": "balls_per_over",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Balls Per Over",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "no_ball_penalty",
+   "fieldtype": "Int",
+   "label": "No Ball Penalty",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "wide_penalty",
+   "fieldtype": "Int",
+   "label": "Wide Penalty",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.format == 'Unlimited Overs';",
+   "fieldname": "days_in_match",
+   "fieldtype": "Int",
+   "label": "Days In Match",
+   "mandatory_depends_on": "eval:doc.format == 'Unlimited Overs';"
+  },
+  {
+   "fieldname": "professional_section",
+   "fieldtype": "Section Break",
+   "label": "Teams"
+  },
+  {
+   "fieldname": "team_1",
+   "fieldtype": "Link",
+   "label": "Team 1",
+   "options": "Team"
+  },
+  {
+   "fieldname": "column_break_jbij",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "team_2",
+   "fieldtype": "Link",
+   "label": "Team 2",
+   "options": "Team"
+  },
+  {
+   "fieldname": "section_break_dvin",
+   "fieldtype": "Section Break",
+   "label": "Tournament"
+  },
+  {
+   "fieldname": "tournament_group",
+   "fieldtype": "Link",
+   "label": "Tournament Group",
+   "options": "Tournament Group",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tournament",
+   "fieldtype": "Link",
+   "label": "Tournament",
+   "options": "Tournament",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tournament_match_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nLeague\nGroup\nKnockout\nQuarter-Final\nSemi-Final\nFinal"
+  },
+  {
+   "description": "ex: Match 1, Turf Match, Semi-Final, etc.",
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description"
+  },
+  {
+   "fetch_from": "tournament_group.tournament_phase",
+   "fieldname": "tournament_phase",
+   "fieldtype": "Link",
+   "label": "Tournament Phase",
+   "options": "Tournament Phase",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Innings",
+   "link_fieldname": "match"
+  }
+ ],
+ "modified": "2026-03-05 01:45:57.779468",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Fixture",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

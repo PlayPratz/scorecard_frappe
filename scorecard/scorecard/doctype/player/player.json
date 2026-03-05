@@ -1,0 +1,275 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-03 21:18:48.475050",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_section",
+  "player_name",
+  "short_name",
+  "full_name",
+  "date_of_birth",
+  "column_break_jysv",
+  "matches_played",
+  "section_break_jmuh",
+  "is_batter",
+  "batting_arm",
+  "batting_position",
+  "column_break_ngjf",
+  "is_bowler",
+  "bowling_arm",
+  "select_xfvm",
+  "column_break_vjnm",
+  "is_wicket_keeper",
+  "stats_tab",
+  "bowling_section",
+  "column_break_kswt",
+  "innings_played",
+  "not_outs",
+  "runs_scored",
+  "balls_faced",
+  "column_break_xoqv",
+  "innings_bowled",
+  "balls_bowled",
+  "overs_bowled",
+  "over_balls_bowled",
+  "runs_conceded",
+  "wickets_taken"
+ ],
+ "fields": [
+  {
+   "description": "ex: Rohit Gurunath Sharma",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "batting_arm",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Batting Arm",
+   "options": "Left\nRight"
+  },
+  {
+   "fieldname": "bowling_section",
+   "fieldtype": "Section Break",
+   "label": "Career"
+  },
+  {
+   "fieldname": "bowling_arm",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bowling Arm",
+   "options": "Left\nRight"
+  },
+  {
+   "fieldname": "select_xfvm",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bowling Style",
+   "options": "Spin\nMedium\nFast"
+  },
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "Basic"
+  },
+  {
+   "fieldname": "batting_position",
+   "fieldtype": "Select",
+   "label": "Batting Position",
+   "options": "Opener\nTop Order\nMiddle Order\nFinisher\nTail"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_batter",
+   "fieldtype": "Check",
+   "label": "Batter"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bowler",
+   "fieldtype": "Check",
+   "label": "Bowler"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_wicket_keeper",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Wicket Keeper"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "description": "ex: Rohit (must be unique)",
+   "fieldname": "short_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Short Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "description": "ex: Rohit Sharma",
+   "fieldname": "player_name",
+   "fieldtype": "Data",
+   "label": "Player Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_kswt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xoqv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jysv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "matches_played",
+   "fieldtype": "Int",
+   "label": "Matches Played",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "innings_played",
+   "fieldtype": "Int",
+   "label": "Innings Played",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "not_outs",
+   "fieldtype": "Int",
+   "label": "Not Outs",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_scored",
+   "fieldtype": "Int",
+   "label": "Runs Scored",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_faced",
+   "fieldtype": "Int",
+   "label": "Balls Faced",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "innings_bowled",
+   "fieldtype": "Int",
+   "label": "Innings Bowled",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_bowled",
+   "fieldtype": "Int",
+   "label": "Balls Bowled",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "overs_bowled",
+   "fieldtype": "Int",
+   "label": "Overs Bowled",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "over_balls_bowled",
+   "fieldtype": "Int",
+   "label": "Over Balls Bowled",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_conceded",
+   "fieldtype": "Int",
+   "label": "Runs Conceded",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wickets_taken",
+   "fieldtype": "Int",
+   "label": "Wickets Taken",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stats_tab",
+   "fieldtype": "Tab Break",
+   "label": "Stats"
+  },
+  {
+   "fieldname": "column_break_ngjf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vjnm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_jmuh",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Batter Score",
+   "link_fieldname": "player"
+  },
+  {
+   "link_doctype": "Bowler Score",
+   "link_fieldname": "player"
+  }
+ ],
+ "modified": "2026-03-05 19:57:15.914873",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Player",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "player_name"
+}
