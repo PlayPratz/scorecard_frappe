@@ -4,7 +4,6 @@
 import frappe
 from frappe.model.document import Document
 
-
 class Innings(Document):
 
 	@property
@@ -16,8 +15,9 @@ class Innings(Document):
 		return None
 
 	def before_save(self):
+		# Set innings title
 		match = frappe.get_doc("Match", self.match)
-		self.title = f"Innings ({self.innings_number}), {match.get_title()}"
+		self.title = f"Innings {self.innings_number}, {match.get_title()}"
 
 	def increment(self):
 		self.over_balls_bowled += 1

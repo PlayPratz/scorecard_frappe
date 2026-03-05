@@ -8,6 +8,7 @@
  "field_order": [
   "title",
   "description",
+  "classification",
   "format",
   "venue",
   "starts_at",
@@ -167,6 +168,13 @@
    "label": "Tournament Phase",
    "options": "Tournament Phase",
    "read_only": 1
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -177,7 +185,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-05 01:45:57.779468",
+ "modified": "2026-03-06 01:18:51.471574",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Fixture",

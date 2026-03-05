@@ -2,13 +2,14 @@
  "actions": [],
  "allow_rename": 1,
  "autoname": "hash",
- "creation": "2026-03-03 23:23:22.338328",
+ "creation": "2026-03-06 01:23:15.751681",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "title",
   "match",
   "innings_number",
-  "title",
+  "classification",
   "format",
   "column_break_gfhn",
   "over_limit",
@@ -30,9 +31,7 @@
   "extras_wides",
   "extras_byes",
   "extras_leg_byes",
-  "extras_penalties",
-  "section_break_ckoj",
-  "overs_to_bowl"
+  "extras_penalties"
  ],
  "fields": [
   {
@@ -50,28 +49,16 @@
    "fieldtype": "Int",
    "label": "Balls Per Over",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
    "fetch_from": "match.overs_per_innings",
    "fieldname": "over_limit",
-   "fieldtype": "Data",
+   "fieldtype": "Int",
    "in_list_view": 1,
    "label": "Over Limit",
-   "read_only": 1,
+   "non_negative": 1,
    "reqd": 1
-  },
-  {
-   "fieldname": "section_break_ckoj",
-   "fieldtype": "Section Break",
-   "label": "Future"
-  },
-  {
-   "fieldname": "overs_to_bowl",
-   "fieldtype": "Int",
-   "label": "Overs To Bowl",
-   "non_negative": 1
   },
   {
    "fieldname": "scoring_section",
@@ -85,6 +72,7 @@
    "in_list_view": 1,
    "label": "Runs",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -93,6 +81,7 @@
    "fieldtype": "Int",
    "in_list_view": 1,
    "label": "Wickets",
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -102,6 +91,7 @@
    "in_list_view": 1,
    "label": "Overs Bowled",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -111,6 +101,7 @@
    "in_list_view": 1,
    "label": "Over Balls Bowled",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -118,7 +109,6 @@
    "fieldname": "format",
    "fieldtype": "Read Only",
    "label": "Format",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -171,6 +161,7 @@
    "fieldtype": "Int",
    "label": "No Balls",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -179,6 +170,7 @@
    "fieldtype": "Int",
    "label": "Wides",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -187,6 +179,7 @@
    "fieldtype": "Int",
    "label": "Byes",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -195,6 +188,7 @@
    "fieldtype": "Int",
    "label": "Leg Byes",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -203,6 +197,7 @@
    "fieldtype": "Int",
    "label": "Penalties",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -221,9 +216,19 @@
   },
   {
    "fieldname": "striker_score",
-   "fieldtype": "Read Only",
+   "fieldtype": "Link",
    "is_virtual": 1,
-   "label": "Striker Score"
+   "label": "Striker Score",
+   "options": "Batter Score",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "match.classification",
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -231,6 +236,10 @@
  "links": [
   {
    "link_doctype": "Ball",
+   "link_fieldname": "innings"
+  },
+  {
+   "link_doctype": "Over",
    "link_fieldname": "innings"
   },
   {
@@ -242,7 +251,7 @@
    "link_fieldname": "innings"
   }
  ],
- "modified": "2026-03-05 19:08:20.360750",
+ "modified": "2026-03-06 02:09:33.807997",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Innings",

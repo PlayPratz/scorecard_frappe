@@ -19,7 +19,6 @@
   "batter_score",
   "batter",
   "non_striker",
-  "fielder",
   "scoring_section",
   "runs_scored",
   "is_boundary",
@@ -30,8 +29,12 @@
   "total_runs",
   "bowler_runs",
   "batter_runs",
+  "column_break_kdll",
+  "fielder",
+  "fielder_position",
   "section_break_xghv",
-  "comments"
+  "comments",
+  "amended_from"
  ],
  "fields": [
   {
@@ -74,6 +77,7 @@
    "reqd": 1
   },
   {
+   "fetch_from": "over.innings",
    "fieldname": "innings",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -105,6 +109,7 @@
    "is_virtual": 1
   },
   {
+   "description": "Runs counted for the batter",
    "fieldname": "batter_runs",
    "fieldtype": "Int",
    "is_virtual": 1,
@@ -112,6 +117,7 @@
    "non_negative": 1
   },
   {
+   "description": "Runs counted against the bowler",
    "fieldname": "bowler_runs",
    "fieldtype": "Int",
    "is_virtual": 1,
@@ -195,14 +201,6 @@
    "search_index": 1
   },
   {
-   "fieldname": "batter_score",
-   "fieldtype": "Link",
-   "label": "Batter Score",
-   "options": "Batter Score",
-   "reqd": 1,
-   "search_index": 1
-  },
-  {
    "fieldname": "timestamp",
    "fieldtype": "Datetime",
    "label": "Timestamp"
@@ -219,12 +217,43 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Title"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Ball",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "innings.striker_score",
+   "fieldname": "batter_score",
+   "fieldtype": "Link",
+   "label": "Batter Score (Striker)",
+   "options": "Batter Score",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_kdll",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fielder_position",
+   "fieldtype": "Select",
+   "label": "Fielder Position",
+   "options": "\nWicket-Keeper\nBowler\n1st Slip\n2nd Slip\n3rd Slip\n4th Slips\nSlips\nGully\nPoint\nCover Point\nCover\nExtra Cover\nMid-Off\nLong-Off\nMid-On\nLong-On\nMid Wicket\nDeep Mid Wicket\nCow Corner\nSquare Leg\nDeep Square Leg\nFine Leg\nShort Fine Leg",
+   "sort_options": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
  "links": [],
- "modified": "2026-03-05 20:12:07.332899",
+ "modified": "2026-03-06 02:15:19.177281",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Ball",

@@ -8,6 +8,7 @@
  "field_order": [
   "title",
   "fixture",
+  "classification",
   "format",
   "stage",
   "column_break_ryys",
@@ -40,7 +41,6 @@
    "fieldtype": "Select",
    "label": "Format",
    "options": "Limited Overs\nUnlimited Overs",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -60,7 +60,6 @@
    "label": "Overs Per Innings",
    "mandatory_depends_on": "eval:doc.format == 'Limited Overs';",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -70,7 +69,6 @@
    "fieldtype": "Int",
    "label": "Balls Per Over",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -80,7 +78,6 @@
    "fieldtype": "Int",
    "label": "No Ball Penalty",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -90,7 +87,6 @@
    "fieldtype": "Int",
    "label": "Wide Penalty",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -99,8 +95,7 @@
    "fieldname": "days_in_match",
    "fieldtype": "Int",
    "label": "Days In Match",
-   "mandatory_depends_on": "eval:doc.format == 'Unlimited Overs';",
-   "read_only": 1
+   "mandatory_depends_on": "eval:doc.format == 'Unlimited Overs';"
   },
   {
    "fieldname": "professional_section",
@@ -113,8 +108,7 @@
    "fieldtype": "Link",
    "label": "Team 1",
    "mandatory_depends_on": "eval:doc.type == 'Professional';",
-   "options": "Team",
-   "read_only": 1
+   "options": "Team"
   },
   {
    "fieldname": "lineup",
@@ -132,8 +126,7 @@
    "fieldtype": "Link",
    "label": "Team 2",
    "mandatory_depends_on": "eval:doc.type == 'Professional';",
-   "options": "Team",
-   "read_only": 1
+   "options": "Team"
   },
   {
    "fieldname": "team_2_lineup",
@@ -165,6 +158,14 @@
    "fieldtype": "Link",
    "label": "Toss Won By",
    "options": "Team"
+  },
+  {
+   "fetch_from": "fixture.classification",
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -175,7 +176,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-06 00:08:07.086820",
+ "modified": "2026-03-06 01:42:55.452129",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

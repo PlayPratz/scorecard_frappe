@@ -42,29 +42,29 @@ class Ball(Document):
 		else:
 			return 0
 		
-	def after_insert(self):
+	# def after_insert(self):
 
 		# Update innings score
-		innings = frappe.get_doc("Innings", self.innings)
-		innings.runs += self.total_runs
-		if(self.is_counted_for_bowler):
-			innings.increment()
-		innings.save()
+		# innings = frappe.get_doc("Innings", self.innings)
+		# innings.runs += self.total_runs
+		# if(self.is_counted_for_bowler):
+		# 	innings.increment()
+		# innings.save()
 
-		# Update batter score
-		batter_score = frappe.get_doc("Batter Score", self.batter_score)
-		batter_score.runs_scored += self.batter_runs
-		if(self.is_counted_for_batter):
-			batter_score.balls_faced += 1
-		batter_score.save()
+		# # Update batter score
+		# batter_score = frappe.get_doc("Batter Score", self.batter_score)
+		# batter_score.runs_scored += self.batter_runs
+		# if(self.is_counted_for_batter):
+		# 	batter_score.balls_faced += 1
+		# batter_score.save()
 
-		# Update bowler score
-		bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
-		bowler_score.runs_conceded += self.bowler_runs
-		if(self.is_counted_for_bowler):
-			bowler_score.increment()
-		# if wicket
-		bowler_score.save()
+		# # Update bowler score
+		# bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
+		# bowler_score.runs_conceded += self.bowler_runs
+		# if(self.is_counted_for_bowler):
+		# 	bowler_score.increment()
+		# # if wicket
+		# bowler_score.save()
 
 		# Update batter career
 		# player_batter = frappe.get_doc("Player", self.batter)
@@ -91,25 +91,25 @@ class Ball(Document):
 
 
 	
-	def on_trash(self):
-		innings = frappe.get_doc("Innings", self.innings)
-		innings.runs -= self.total_runs
-		if(self.is_counted_for_bowler):
-			innings.decrement()
-		innings.save()
+	# def on_trash(self):
+	# 	innings = frappe.get_doc("Innings", self.innings)
+	# 	innings.runs -= self.total_runs
+	# 	if(self.is_counted_for_bowler):
+	# 		innings.decrement()
+	# 	innings.save()
 
-		batter_score = frappe.get_doc("Batter Score", self.batter_score)
-		batter_score.runs_scored -= self.batter_runs
-		if(self.is_counted_for_batter):
-			batter_score.balls_faced -= 1
-		batter_score.save()
+	# 	batter_score = frappe.get_doc("Batter Score", self.batter_score)
+	# 	batter_score.runs_scored -= self.batter_runs
+	# 	if(self.is_counted_for_batter):
+	# 		batter_score.balls_faced -= 1
+	# 	batter_score.save()
 
-		bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
-		bowler_score.runs_conceded -= self.bowler_runs
-		if(self.is_counted_for_bowler):
-			bowler_score.decrement()
-		# if wicket
-		bowler_score.save()
+	# 	bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
+	# 	bowler_score.runs_conceded -= self.bowler_runs
+	# 	if(self.is_counted_for_bowler):
+	# 		bowler_score.decrement()
+	# 	# if wicket
+	# 	bowler_score.save()
 
 		
 		

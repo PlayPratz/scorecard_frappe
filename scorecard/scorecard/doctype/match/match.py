@@ -8,7 +8,6 @@ class Match(Document):
 
 	def validate(self):
 		# Toss winner should be one of the teams
-		if self.toss_winner:
-			if self.toss_winner != self.team_1 and self.toss_winner != self.team_2:
-				frappe.throw("Toss winner must be one of the participating teams!")
+		if self.toss_winner and self.toss_winner != self.team_1 and self.toss_winner != self.team_2 :
+			frappe.throw("Toss winner must be one of the participating teams!")
 

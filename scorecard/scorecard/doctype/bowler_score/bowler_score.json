@@ -10,6 +10,7 @@
   "title",
   "player",
   "innings",
+  "classification",
   "balls_per_over",
   "score_section",
   "overs_bowled",
@@ -86,6 +87,14 @@
    "fieldtype": "Read Only",
    "label": "Balls Per Over",
    "reqd": 1
+  },
+  {
+   "fetch_from": "innings.classification",
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -93,10 +102,10 @@
  "links": [
   {
    "link_doctype": "Ball",
-   "link_fieldname": "bowling_score"
+   "link_fieldname": "bowler_score"
   }
  ],
- "modified": "2026-03-05 00:18:38.888768",
+ "modified": "2026-03-06 01:33:08.059746",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Bowler Score",

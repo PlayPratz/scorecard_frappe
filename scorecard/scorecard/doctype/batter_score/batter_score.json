@@ -9,6 +9,7 @@
   "title",
   "player",
   "innings",
+  "classfication",
   "position",
   "section_break_xngv",
   "runs_scored",
@@ -73,12 +74,26 @@
    "fieldtype": "Link",
    "label": "Wicket",
    "options": "Wicket"
+  },
+  {
+   "fetch_from": "innings.classification",
+   "fieldname": "classfication",
+   "fieldtype": "Link",
+   "label": "Classfication",
+   "options": "Classification",
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2026-03-05 00:18:38.667799",
+ "links": [
+  {
+   "link_doctype": "Ball",
+   "link_fieldname": "batter_score"
+  }
+ ],
+ "modified": "2026-03-06 01:33:19.658973",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",

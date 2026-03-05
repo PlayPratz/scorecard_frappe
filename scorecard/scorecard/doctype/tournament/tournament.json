@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "tournament_name",
+  "classification",
   "host",
   "teams"
  ],
@@ -28,6 +29,13 @@
    "fieldname": "host",
    "fieldtype": "Data",
    "label": "Host"
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -46,7 +54,7 @@
    "link_fieldname": "tournament"
   }
  ],
- "modified": "2026-03-05 18:40:35.433470",
+ "modified": "2026-03-06 01:36:05.736693",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament",

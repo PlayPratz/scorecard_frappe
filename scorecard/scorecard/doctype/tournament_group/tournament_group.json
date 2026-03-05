@@ -1,5 +1,11 @@
 {
- "actions": [],
+ "actions": [
+  {
+   "action": "scorecard.custom.act",
+   "action_type": "Server Action",
+   "label": "Test"
+  }
+ ],
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-05 00:05:37.574556",
@@ -42,7 +48,6 @@
    "fieldtype": "Link",
    "label": "Tournament",
    "options": "Tournament",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -64,7 +69,7 @@
    "link_fieldname": "tournament_group"
   }
  ],
- "modified": "2026-03-05 01:23:54.547475",
+ "modified": "2026-03-06 01:47:34.435585",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Group",

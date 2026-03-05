@@ -9,7 +9,8 @@
   "section_break_qrbv",
   "title",
   "innings",
-  "over_number"
+  "over_number",
+  "over_index"
  ],
  "fields": [
   {
@@ -37,6 +38,14 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Title"
+  },
+  {
+   "fieldname": "over_index",
+   "fieldtype": "Int",
+   "label": "Over Index",
+   "non_negative": 1,
+   "read_only": 1,
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -47,7 +56,7 @@
    "link_fieldname": "over"
   }
  ],
- "modified": "2026-03-05 00:18:39.542346",
+ "modified": "2026-03-06 02:26:09.035742",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Over",
