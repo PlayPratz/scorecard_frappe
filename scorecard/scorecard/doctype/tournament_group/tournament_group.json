@@ -12,7 +12,6 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "title",
   "tournament_phase",
   "tournament",
   "group_code",
@@ -26,12 +25,6 @@
    "in_list_view": 1,
    "label": "Group Code",
    "reqd": 1
-  },
-  {
-   "fieldname": "title",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Title"
   },
   {
    "fieldname": "tournament_phase",
@@ -69,7 +62,7 @@
    "link_fieldname": "tournament_group"
   }
  ],
- "modified": "2026-03-06 01:47:34.435585",
+ "modified": "2026-03-07 00:12:37.052028",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Group",
@@ -91,9 +84,7 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "title_field": "title"
+ "states": []
 }

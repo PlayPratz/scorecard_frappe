@@ -8,8 +8,8 @@
  "field_order": [
   "player",
   "kit_number",
-  "captain",
-  "wicketkeeper"
+  "is_captain",
+  "is_wicketkeeper"
  ],
  "fields": [
   {
@@ -21,32 +21,32 @@
    "reqd": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "fieldname": "kit_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Kit Number"
+  },
+  {
    "default": "0",
-   "fieldname": "captain",
+   "fieldname": "is_captain",
    "fieldtype": "Check",
    "in_list_view": 1,
    "label": "Captain"
   },
   {
    "default": "0",
-   "fieldname": "wicketkeeper",
+   "fieldname": "is_wicketkeeper",
    "fieldtype": "Check",
    "in_list_view": 1,
    "label": "Wicketkeeper"
-  },
-  {
-   "allow_in_quick_entry": 1,
-   "fieldname": "kit_number",
-   "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Kit Number"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-03-05 17:20:49.295619",
+ "modified": "2026-03-07 00:19:17.517713",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player In Match",

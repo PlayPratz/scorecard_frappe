@@ -6,7 +6,13 @@
  "engine": "InnoDB",
  "field_order": [
   "match",
-  "format"
+  "format",
+  "type",
+  "victory_margin",
+  "victory_margin_2",
+  "column_break_pxwu",
+  "winner",
+  "loser"
  ],
  "fields": [
   {
@@ -14,7 +20,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Match",
-   "options": "Match Backup",
+   "options": "Match",
    "reqd": 1,
    "search_index": 1
   },
@@ -24,12 +30,51 @@
    "fieldtype": "Read Only",
    "label": "Format",
    "reqd": 1
+  },
+  {
+   "description": "Number of runs or wickets this match was won by. In case of Draw, Tie or Super Over, this must be 0.",
+   "fieldname": "victory_margin",
+   "fieldtype": "Int",
+   "label": "Margin of Victory",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_pxwu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "winner",
+   "fieldtype": "Link",
+   "label": "Winner",
+   "options": "Team"
+  },
+  {
+   "fieldname": "loser",
+   "fieldtype": "Link",
+   "label": "Loser",
+   "options": "Team"
+  },
+  {
+   "description": "For a limit overs chase, this is the number of balls to spare. For a super over victory, this is the cardinal number of the super over which determined the winner.",
+   "fieldname": "victory_margin_2",
+   "fieldtype": "Int",
+   "label": "Secondary Margin of Victory",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Win by Runs\nWin by Wickets\nDraw\nTie\nSuper Over\nAbandoned\nForfeited\nCancelled\nAwarded\nConceded",
+   "reqd": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-05 01:14:30.053540",
+ "modified": "2026-03-07 00:41:05.096692",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Result",
@@ -50,7 +95,6 @@
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": []

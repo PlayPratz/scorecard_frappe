@@ -6,29 +6,18 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "title",
   "tournament",
   "phase_name",
-  "type",
-  "section_break_gzex",
-  "groups"
+  "type"
  ],
  "fields": [
   {
+   "description": "ex: Group Stage, Super 8, Finals",
    "fieldname": "phase_name",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Phase Name",
    "reqd": 1
-  },
-  {
-   "fieldname": "section_break_gzex",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "groups",
-   "fieldtype": "Data",
-   "label": "Groups"
   },
   {
    "fieldname": "tournament",
@@ -39,17 +28,11 @@
    "search_index": 1
   },
   {
-   "fieldname": "title",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Title"
-  },
-  {
+   "allow_in_quick_entry": 1,
    "fieldname": "type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Knockout\nLeague\nGroup\nPlayoffs",
-   "reqd": 1
+   "options": "\nLeague\nGroup\nKnockout\nPlayoffs"
   }
  ],
  "grid_page_length": 50,
@@ -60,7 +43,7 @@
    "link_fieldname": "tournament_phase"
   }
  ],
- "modified": "2026-03-05 01:00:46.464831",
+ "modified": "2026-03-07 00:16:10.553726",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Phase",
@@ -83,9 +66,7 @@
  "quick_entry": 1,
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "title_field": "title"
+ "states": []
 }
