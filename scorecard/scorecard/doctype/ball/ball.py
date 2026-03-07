@@ -4,117 +4,180 @@
 import frappe
 from frappe.model.document import Document
 
+
 class Ball(Document):
 
-	@property
-	def is_counted_for_batter(self):
-		return self.bowling_extra != "Wide"
-	
-	@property
-	def is_counted_for_bowler(self):
-		return self.bowling_extra == ""
+    @property
+    def count_for_batter(self):
+        if self.bowling_extra != "Wide":
+            return 1
+        else:
+            return 0
 
-	@property
-	def total_runs(self):
-		return self.runs_scored + self.bowling_extra_runs()
-	
-	@property
-	def bowler_runs(self):
-		if(self.batting_extra == ""):
-			return self.runs_scored + self.bowling_extra_runs()
-		else:
-			return self.bowling_extra_runs()
-		
-	@property
-	def batter_runs(self):
-		if(self.batting_extra == ""):
-			return self.runs_scored
-		else:
-			return 0
+    @property
+    def is_legal(self):
+        return self.bowling_extra == ""
 
-	def bowling_extra_runs(self):
-		if(self.bowling_extra == "No Ball"):
-			match = frappe.get_doc("Match", self.match)
-			return match.no_ball_penalty
-		elif(self.bowling_extra == "Wide"):
-			match = frappe.get_doc("Match", self.match)
-			return self.runs_scored + match.wide_penalty
-		else:
-			return 0
-		
-	# def after_insert(self):
+    @property
+    def count_for_bowler(self):
+        if self.is_legal:
+            return 1
+        else:
+            return 0
 
-		# Update innings score
-		# innings = frappe.get_doc("Innings", self.innings)
-		# innings.runs += self.total_runs
-		# if(self.is_counted_for_bowler):
-		# 	innings.increment()
-		# innings.save()
+    @property
+    def total_runs(self):
+        # The app's user interface ensures that the runs selected
+        # by the user are
+        return self.runs_scored + self.bowling_extra_runs
 
-		# # Update batter score
-		# batter_score = frappe.get_doc("Batter Score", self.batter_score)
-		# batter_score.runs_scored += self.batter_runs
-		# if(self.is_counted_for_batter):
-		# 	batter_score.balls_faced += 1
-		# batter_score.save()
+    @property
+    def bowler_runs(self):
+        if self.batting_extra == "":
+            # If there is no batting extra, all the runs scored on the ball
+            # are counted against the bowler
+            return self.total_runs
+        else:
+            # In case of a batting extra, only the bowling extra runs
+            # are counted against the bowler
+            return self.bowling_extra_runs
 
-		# # Update bowler score
-		# bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
-		# bowler_score.runs_conceded += self.bowler_runs
-		# if(self.is_counted_for_bowler):
-		# 	bowler_score.increment()
-		# # if wicket
-		# bowler_score.save()
+    @property
+    def batter_runs(self):
+        if self.batting_extra == "":
+            return self.runs_scored
+        else:
+            return 0
 
-		# Update batter career
-		# player_batter = frappe.get_doc("Player", self.batter)
-		# if not player_batter.runs_scored:
-		# 	player_batter.runs_scored = 0
-		# player_batter.runs_scored += self.batter_runs
-		# if(self.is_counted_for_batter):
-		# 	if not player_batter.balls_faced:
-		# 		player_batter.balls_faced = 0
-		# 	batter_score.balls_faced += 1
-		# player_batter.save()
+    @property
+    def bowling_extra_runs(self):
+        if self.bowling_extra == "No Ball":
+            match = frappe.get_doc("Match", self.match)
+            return match.no_ball_penalty
+        elif self.bowling_extra == "Wide":
+            match = frappe.get_doc("Match", self.match)
+            return self.runs_scored + match.wide_penalty
+        else:
+            return 0
 
-		# Update bowler career
-		# player_bowler = frappe.get_doc("Player", self.bowler)
-		# if not player_bowler.runs_conceded:
-		# 	player_bowler.runs_conceded = 0
-		# player_bowler.runs_conceded += self.bowler_runs
-		# if(self.is_counted_for_bowler):
-		# 	if not player_bowler.balls_bowled:
-		# 		player_bowler.balls_bowled = 0
-		# 	player_bowler.balls_bowled += 1
-		# # if wicket
-		# player_bowler.save()
+    def before_save(self):
+        # Update over and ball indexes
+        over = frappe.get_doc("Over", self.over)
+        self.over_index = over.over_number - 1
+        if self.is_legal:
+            self.ball_index = over.balls_bowled + 1
+        else:
+            self.ball_index = over.balls_bowled
 
+            # Update title
+        bowler = frappe.get_doc("Player", self.bowler)
+        batter = frappe.get_doc("Player", self.batter)
+        self.title = f"{self.over_index}.{self.ball_index}, {bowler.short_name} to {batter.short_name}"
 
-	
-	# def on_trash(self):
-	# 	innings = frappe.get_doc("Innings", self.innings)
-	# 	innings.runs -= self.total_runs
-	# 	if(self.is_counted_for_bowler):
-	# 		innings.decrement()
-	# 	innings.save()
+        # Set non-striker
+        # innings = frappe.get_doc("Innings", self.innings)
+        # if innings.striker_slot == 2:
+        #     self.non_striker = innings.striker
 
-	# 	batter_score = frappe.get_doc("Batter Score", self.batter_score)
-	# 	batter_score.runs_scored -= self.batter_runs
-	# 	if(self.is_counted_for_batter):
-	# 		batter_score.balls_faced -= 1
-	# 	batter_score.save()
+    def on_submit(self):
+        # This is where the magic happens
+        self.update_batter_score()
+        self.update_bowler_score()
+        self.update_over_ball_count()
 
-	# 	bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
-	# 	bowler_score.runs_conceded -= self.bowler_runs
-	# 	if(self.is_counted_for_bowler):
-	# 		bowler_score.decrement()
-	# 	# if wicket
-	# 	bowler_score.save()
+        self.update_batter_stats()
 
-		
-		
+    def update_batter_score(self):
+        batter_score = frappe.get_doc("Batter Score", self.batter_score)
 
+        # Update the balls faced by the batter
+        batter_score.balls_faced += self.count_for_batter
 
-	
+        # Update the runs scored by the batter
+        batter_score.runs_scored += self.batter_runs
 
+        # Update the wicket, if any, after ensuring that it's the wicket
+        # of the same batter
+        if self.wicket and self.wicket.batter == batter_score.player:
+            batter_score.wicket = self.wicket
 
+        # Save the batter score
+        batter_score.save()
+
+    def update_batter_stats(self):
+        batter_score = frappe.get_doc("Batter Score", self.batter_score)
+        batter_stats_list = frappe.db.get_list(
+            "Player Stats",
+            filters={
+                "player": self.batter,
+                "classification": batter_score.classification,
+            },
+            fields=["name"],
+        )
+
+        if not batter_stats_list:
+            # List is empty, i.e., no such Player Stats object exists
+            batter_stats = frappe.new_doc("Player Stats")
+            batter_stats.player = self.batter
+            batter_stats.classification = batter_score.classification
+            batter_stats.insert()
+
+        else:
+            # List is not empty; fetch stats object
+            batter_stats = frappe.get_doc("Player Stats", batter_stats_list[0])
+
+        # Update the balls faced by the batter
+        batter_stats.balls_faced += self.count_for_batter
+
+        # Update the runs scored by the batter
+        batter_stats.runs_scored += self.batter_runs
+
+        # Update the outs after ensuring that it's the wicket
+        # of the same batter
+        if self.wicket and self.wicket.batter == batter_stats.player:
+            batter_stats.outs += 1
+
+        # Save the batter score
+        if self.is_boundary:
+            if self.runs_scored == 4:
+                batter_stats.fours_scored += 1
+            elif self.runs_score == 6:
+                batter_stats.sixes_scored += 1
+
+        if batter_score.runs_scored > batter_stats.hs_runs_scored:
+            batter_stats.hs_runs_scored = batter_score.runs_scored
+            batter_stats.hs_balls_faced = batter_score.balls_faced
+            batter_stats.hs_not_out = batter_score.not_out
+
+        batter_stats.save()
+
+    def update_bowler_score(self):
+        bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
+
+        # Update the balls bowled by the bowler
+        bowler_score.balls_bowled += self.count_for_bowler
+
+        # Update the overs bowled by the bowler
+        bowler_score.overs_bowled = (
+            bowler_score.balls_bowled // bowler_score.balls_per_over
+        )
+        bowler_score.over_balls_bowled = (
+            bowler_score.balls_bowled % bowler_score.balls_per_over
+        )
+
+        # Update the runs conceded by the bowler
+        bowler_score.runs_conceded += self.bowler_runs
+
+        # Update the count of wickets
+        if self.wicket and self.wicket.bowler == bowler_score.player:
+            bowler_score.wickets_taken += 1
+
+        bowler_score.save()
+
+    def update_over_ball_count(self):
+        if not self.is_legal:
+            return
+
+        over = frappe.get_doc("Over", self.over)
+        over.balls_bowled += 1
+        over.save()

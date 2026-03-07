@@ -14,10 +14,12 @@
   "column_break_gfhn",
   "over_limit",
   "balls_per_over",
+  "target",
   "scoring_section",
   "score_column",
   "runs",
   "wickets",
+  "balls_bowled",
   "overs_bowled",
   "over_balls_bowled",
   "players_column",
@@ -215,20 +217,34 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "striker_score",
-   "fieldtype": "Link",
-   "is_virtual": 1,
-   "label": "Striker Score",
-   "options": "Batter Score",
-   "read_only": 1
-  },
-  {
    "fetch_from": "match.classification",
    "fieldname": "classification",
    "fieldtype": "Link",
    "label": "Classification",
    "options": "Classification",
    "reqd": 1
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Int",
+   "label": "Target",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Balls Bowled",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "striker_score",
+   "fieldtype": "Link",
+   "label": "Striker Score",
+   "options": "Batter Score",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -251,7 +267,7 @@
    "link_fieldname": "innings"
   }
  ],
- "modified": "2026-03-06 02:09:33.807997",
+ "modified": "2026-03-08 02:41:26.176966",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Innings",

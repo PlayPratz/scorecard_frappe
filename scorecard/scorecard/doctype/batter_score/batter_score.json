@@ -9,11 +9,12 @@
   "title",
   "player",
   "innings",
-  "classfication",
+  "classification",
   "position",
   "section_break_xngv",
   "runs_scored",
   "balls_faced",
+  "not_out",
   "wicket"
  ],
  "fields": [
@@ -76,10 +77,17 @@
    "options": "Wicket"
   },
   {
+   "default": "1",
+   "fieldname": "not_out",
+   "fieldtype": "Check",
+   "label": "Not Out",
+   "read_only": 1
+  },
+  {
    "fetch_from": "innings.classification",
-   "fieldname": "classfication",
+   "fieldname": "classification",
    "fieldtype": "Link",
-   "label": "Classfication",
+   "label": "Classification",
    "options": "Classification",
    "read_only": 1,
    "reqd": 1
@@ -93,7 +101,7 @@
    "link_fieldname": "batter_score"
   }
  ],
- "modified": "2026-03-06 01:33:19.658973",
+ "modified": "2026-03-08 03:06:42.820641",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",

@@ -13,9 +13,9 @@ IGNORE_TEST_RECORD_DEPENDENCIES = []  # eg. ["User"]
 
 
 
-class IntegrationTestResult(IntegrationTestCase):
+class IntegrationTestTournamentSeries(IntegrationTestCase):
 	"""
-	Integration tests for Result.
+	Integration tests for TournamentSeries.
 	Use this class for testing interactions between multiple components.
 	"""
 

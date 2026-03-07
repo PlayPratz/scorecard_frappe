@@ -10,7 +10,7 @@
   "title",
   "innings",
   "over_number",
-  "over_index"
+  "balls_bowled"
  ],
  "fields": [
   {
@@ -40,11 +40,11 @@
    "label": "Title"
   },
   {
-   "fieldname": "over_index",
+   "default": "0",
+   "fieldname": "balls_bowled",
    "fieldtype": "Int",
-   "label": "Over Index",
+   "label": "Balls Bowled",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   }
  ],
@@ -56,7 +56,7 @@
    "link_fieldname": "over"
   }
  ],
- "modified": "2026-03-06 02:26:09.035742",
+ "modified": "2026-03-08 03:04:54.824197",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Over",
@@ -76,6 +76,7 @@
    "write": 1
   }
  ],
+ "quick_entry": 1,
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "show_title_field_in_link": 1,

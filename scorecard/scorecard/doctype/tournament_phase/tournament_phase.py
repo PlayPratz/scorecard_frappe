@@ -7,13 +7,11 @@ from frappe.model.document import Document
 
 class TournamentPhase(Document):
 
-	def before_save(self):
-		tournament = frappe.get_doc("Tournament", self.tournament)
-		self.title = f"{self.phase_name}, {tournament.get_title()}"
+    def before_save(self):
+        tournament = frappe.get_doc("Tournament", self.tournament)
+        self.title = f"{self.phase_name}, {tournament.get_title()}"
 
-	def generate_fixtures(self):
-		group_map = {}
-		for group in self.groups:
-			group_map[group.group_code] = []
-
-
+    def generate_fixtures(self):
+        group_map = {}
+        for group in self.groups:
+            group_map[group.group_code] = []

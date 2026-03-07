@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-03-07 17:17:34.761382",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "team",
+  "played",
+  "wins",
+  "losses",
+  "no_result",
+  "net_run_rate",
+  "section_break_ovwc",
+  "runs_scored",
+  "overs_faced",
+  "over_balls_faced",
+  "column_break_nypi",
+  "runs_conceded",
+  "overs_bowled",
+  "over_balls_bowled"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "played",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Matches Played",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wins",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Wins",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "losses",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Losses",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "no_result",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No Result",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_run_rate",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Net Run Rate",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "team",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Team",
+   "non_negative": 1,
+   "options": "Team",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_ovwc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_scored",
+   "fieldtype": "Int",
+   "label": "Runs Scored",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "overs_faced",
+   "fieldtype": "Int",
+   "label": "Overs Faced",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_nypi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_conceded",
+   "fieldtype": "Int",
+   "label": "Runs Conceded",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "overs_bowled",
+   "fieldtype": "Int",
+   "label": "Overs Bowled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "over_balls_faced",
+   "fieldtype": "Int",
+   "label": "Over Balls Faced",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "over_balls_bowled",
+   "fieldtype": "Int",
+   "label": "Over Balls Bowled",
+   "non_negative": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-03-07 17:23:48.907796",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Team In Tournament Group",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

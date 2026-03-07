@@ -6,26 +6,36 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "fixture_tab",
   "title",
   "fixture",
   "classification",
   "format",
-  "stage",
-  "column_break_ryys",
+  "venue",
+  "rules_section",
   "overs_per_innings",
+  "days_in_match",
+  "column_break_ryys",
   "balls_per_over",
   "no_ball_penalty",
   "wide_penalty",
-  "days_in_match",
-  "professional_section",
-  "team_1",
-  "lineup",
-  "column_break_jbij",
-  "team_2",
-  "team_2_lineup",
+  "match_tab",
   "toss_section",
   "toss_winner",
-  "toss_elected_to"
+  "toss_elected_to",
+  "lineups_section",
+  "team_1",
+  "lineup_1",
+  "column_break_nfhy",
+  "team_2",
+  "lineup_2",
+  "result_tab",
+  "result_type",
+  "result_margin_of_victory",
+  "result_margin_of_victory_2",
+  "column_break_zjyx",
+  "result_winner",
+  "result_loser"
  ],
  "fields": [
   {
@@ -42,11 +52,6 @@
    "label": "Format",
    "options": "Limited Overs\nUnlimited Overs",
    "reqd": 1
-  },
-  {
-   "fieldname": "stage",
-   "fieldtype": "Select",
-   "label": "Stage"
   },
   {
    "fieldname": "column_break_ryys",
@@ -98,49 +103,11 @@
    "mandatory_depends_on": "eval:doc.format == 'Unlimited Overs';"
   },
   {
-   "fieldname": "professional_section",
-   "fieldtype": "Section Break",
-   "label": "Teams"
-  },
-  {
-   "fetch_from": "fixture.team_1",
-   "fieldname": "team_1",
-   "fieldtype": "Link",
-   "label": "Team 1",
-   "mandatory_depends_on": "eval:doc.type == 'Professional';",
-   "options": "Team"
-  },
-  {
-   "fieldname": "lineup",
-   "fieldtype": "Table",
-   "label": "Team 1 Lineup",
-   "options": "Player In Match"
-  },
-  {
-   "fieldname": "column_break_jbij",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fetch_from": "fixture.team_2",
-   "fieldname": "team_2",
-   "fieldtype": "Link",
-   "label": "Team 2",
-   "mandatory_depends_on": "eval:doc.type == 'Professional';",
-   "options": "Team"
-  },
-  {
-   "fieldname": "team_2_lineup",
-   "fieldtype": "Table",
-   "label": "Team 2 Lineup",
-   "options": "Player In Match"
-  },
-  {
    "fieldname": "fixture",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Fixture",
-   "options": "Fixture",
-   "reqd": 1
+   "options": "Fixture"
   },
   {
    "fieldname": "toss_section",
@@ -166,6 +133,100 @@
    "label": "Classification",
    "options": "Classification",
    "reqd": 1
+  },
+  {
+   "fieldname": "fixture_tab",
+   "fieldtype": "Tab Break",
+   "label": "Fixture"
+  },
+  {
+   "fieldname": "match_tab",
+   "fieldtype": "Tab Break",
+   "label": "Toss"
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "venue",
+   "fieldtype": "Link",
+   "label": "Venue",
+   "options": "Venue"
+  },
+  {
+   "fieldname": "lineup_1",
+   "fieldtype": "Table",
+   "label": "Team 1 Lineup",
+   "options": "Player In Match"
+  },
+  {
+   "fieldname": "lineup_2",
+   "fieldtype": "Table",
+   "label": "Team 2 Lineup",
+   "options": "Player In Match"
+  },
+  {
+   "fieldname": "lineups_section",
+   "fieldtype": "Section Break",
+   "label": "Lineups"
+  },
+  {
+   "fieldname": "column_break_nfhy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "result_tab",
+   "fieldtype": "Tab Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "result_type",
+   "fieldtype": "Select",
+   "label": "Result Type",
+   "options": "\nWin by Runs\nWin by Wickets\nDraw\nTie\nSuper Over\nAbandoned\nForfeited\nCancelled\nAwarded\nConceded"
+  },
+  {
+   "fieldname": "result_margin_of_victory",
+   "fieldtype": "Int",
+   "label": "Margin of Victory"
+  },
+  {
+   "fieldname": "result_margin_of_victory_2",
+   "fieldtype": "Int",
+   "label": "Secondary Margin of Victory"
+  },
+  {
+   "fieldname": "column_break_zjyx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "result_winner",
+   "fieldtype": "Link",
+   "label": "Winner",
+   "options": "Team"
+  },
+  {
+   "fieldname": "result_loser",
+   "fieldtype": "Link",
+   "label": "Loser",
+   "options": "Team",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "fixture.team_1",
+   "fieldname": "team_1",
+   "fieldtype": "Link",
+   "label": "Team 1",
+   "options": "Team"
+  },
+  {
+   "fetch_from": "fixture.team_2",
+   "fieldname": "team_2",
+   "fieldtype": "Link",
+   "label": "Team 2",
+   "options": "Team"
   }
  ],
  "grid_page_length": 50,
@@ -176,7 +237,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-06 01:42:55.452129",
+ "modified": "2026-03-08 02:07:35.329068",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

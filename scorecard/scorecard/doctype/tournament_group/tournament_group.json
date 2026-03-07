@@ -15,6 +15,10 @@
   "tournament_phase",
   "tournament",
   "group_code",
+  "column_break_bivw",
+  "points_on_win",
+  "points_on_loss",
+  "points_on_nr",
   "section_break_tvex",
   "teams"
  ],
@@ -23,8 +27,7 @@
    "fieldname": "group_code",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Group Code",
-   "reqd": 1
+   "label": "Group Code"
   },
   {
    "fieldname": "tournament_phase",
@@ -41,7 +44,8 @@
    "fieldtype": "Link",
    "label": "Tournament",
    "options": "Tournament",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "section_break_tvex",
@@ -51,7 +55,35 @@
    "fieldname": "teams",
    "fieldtype": "Table",
    "label": "Teams",
-   "options": "Team In Tournament"
+   "options": "Team In Tournament Group"
+  },
+  {
+   "fieldname": "column_break_bivw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "fieldname": "points_on_win",
+   "fieldtype": "Int",
+   "label": "Points on Win",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "points_on_loss",
+   "fieldtype": "Int",
+   "label": "Points on Loss",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "points_on_nr",
+   "fieldtype": "Int",
+   "label": "Points on NR/Draw",
+   "non_negative": 1,
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -62,7 +94,7 @@
    "link_fieldname": "tournament_group"
   }
  ],
- "modified": "2026-03-07 00:12:37.052028",
+ "modified": "2026-03-07 17:25:05.407139",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Group",

@@ -9,6 +9,7 @@
   "tournament_name",
   "classification",
   "host",
+  "tournament_series",
   "teams"
  ],
  "fields": [
@@ -36,6 +37,13 @@
    "label": "Classification",
    "options": "Classification",
    "reqd": 1
+  },
+  {
+   "fieldname": "tournament_series",
+   "fieldtype": "Link",
+   "label": "Tournament Series",
+   "options": "Tournament Series",
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
@@ -43,6 +51,10 @@
  "links": [
   {
    "link_doctype": "Tournament Phase",
+   "link_fieldname": "tournament"
+  },
+  {
+   "link_doctype": "Tournament Group",
    "link_fieldname": "tournament"
   },
   {
@@ -54,7 +66,7 @@
    "link_fieldname": "tournament"
   }
  ],
- "modified": "2026-03-06 01:36:05.736693",
+ "modified": "2026-03-07 17:12:54.918444",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament",

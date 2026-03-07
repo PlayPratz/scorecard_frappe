@@ -13,6 +13,7 @@
   "classification",
   "balls_per_over",
   "score_section",
+  "balls_bowled",
   "overs_bowled",
   "over_balls_bowled",
   "runs_conceded",
@@ -74,6 +75,7 @@
    "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "wickets_taken",
    "fieldtype": "Int",
    "in_list_view": 1,
@@ -84,8 +86,10 @@
   {
    "fetch_from": "innings.balls_per_over",
    "fieldname": "balls_per_over",
-   "fieldtype": "Read Only",
+   "fieldtype": "Int",
    "label": "Balls Per Over",
+   "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -94,6 +98,15 @@
    "fieldtype": "Link",
    "label": "Classification",
    "options": "Classification",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Balls Bowled",
+   "non_negative": 1,
    "reqd": 1
   }
  ],
@@ -105,7 +118,7 @@
    "link_fieldname": "bowler_score"
   }
  ],
- "modified": "2026-03-06 01:33:08.059746",
+ "modified": "2026-03-08 02:53:30.544037",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Bowler Score",

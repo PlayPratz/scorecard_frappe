@@ -11,8 +11,6 @@
   "short_name",
   "full_name",
   "date_of_birth",
-  "column_break_jysv",
-  "matches_played",
   "section_break_jmuh",
   "is_batter",
   "batting_arm",
@@ -134,17 +132,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "column_break_jysv",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0",
-   "fieldname": "matches_played",
-   "fieldtype": "Int",
-   "label": "Matches Played",
-   "read_only": 1
-  },
-  {
    "default": "0",
    "fieldname": "innings_played",
    "fieldtype": "Int",
@@ -236,6 +223,10 @@
  "index_web_pages_for_search": 1,
  "links": [
   {
+   "link_doctype": "Player Stats",
+   "link_fieldname": "player"
+  },
+  {
    "link_doctype": "Batter Score",
    "link_fieldname": "player"
   },
@@ -244,7 +235,7 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-03-05 19:57:15.914873",
+ "modified": "2026-03-08 01:47:27.238257",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player",

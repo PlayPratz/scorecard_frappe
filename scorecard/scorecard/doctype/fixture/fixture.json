@@ -10,19 +10,21 @@
   "description",
   "classification",
   "format",
+  "column_break_excp",
   "venue",
   "starts_at",
-  "stage",
-  "column_break_ryys",
-  "overs_per_innings",
-  "balls_per_over",
-  "no_ball_penalty",
-  "wide_penalty",
-  "days_in_match",
   "professional_section",
   "team_1",
   "column_break_jbij",
   "team_2",
+  "rules_section",
+  "column_break_ryys",
+  "overs_per_innings",
+  "days_in_match",
+  "balls_per_over",
+  "column_break_nqae",
+  "no_ball_penalty",
+  "wide_penalty",
   "section_break_dvin",
   "tournament_group",
   "tournament_phase",
@@ -57,11 +59,6 @@
    "fieldname": "starts_at",
    "fieldtype": "Datetime",
    "label": "Starts At"
-  },
-  {
-   "fieldname": "stage",
-   "fieldtype": "Select",
-   "label": "Stage"
   },
   {
    "fieldname": "column_break_ryys",
@@ -117,6 +114,7 @@
   {
    "fieldname": "team_1",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Team 1",
    "options": "Team"
   },
@@ -127,6 +125,7 @@
   {
    "fieldname": "team_2",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Team 2",
    "options": "Team"
   },
@@ -146,8 +145,7 @@
    "fieldname": "tournament",
    "fieldtype": "Link",
    "label": "Tournament",
-   "options": "Tournament",
-   "read_only": 1
+   "options": "Tournament"
   },
   {
    "fieldname": "tournament_match_type",
@@ -166,8 +164,7 @@
    "fieldname": "tournament_phase",
    "fieldtype": "Link",
    "label": "Tournament Phase",
-   "options": "Tournament Phase",
-   "read_only": 1
+   "options": "Tournament Phase"
   },
   {
    "fieldname": "classification",
@@ -175,17 +172,30 @@
    "label": "Classification",
    "options": "Classification",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_excp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "column_break_nqae",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [
   {
-   "link_doctype": "Innings",
-   "link_fieldname": "match"
+   "link_doctype": "Match",
+   "link_fieldname": "fixture"
   }
  ],
- "modified": "2026-03-06 01:18:51.471574",
+ "modified": "2026-03-08 02:07:46.882147",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Fixture",

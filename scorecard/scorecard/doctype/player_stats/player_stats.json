@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-07 18:05:59.794761",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "player",
+  "classification",
+  "matches_played",
+  "section_break_nnku",
+  "batting_column",
+  "innings_played",
+  "outs",
+  "not_outs",
+  "runs_scored",
+  "balls_faced",
+  "hs_runs_scored",
+  "hs_balls_faced",
+  "hs_not_out",
+  "fours_scored",
+  "sixes_scored",
+  "batting_strike_rate",
+  "batting_average",
+  "column_break_bbra",
+  "balls_bowled",
+  "overs_bowled",
+  "over_balls_bowled",
+  "maidens_bowled",
+  "runs_conceded",
+  "wickets_taken",
+  "bbi_wickets_taken",
+  "bbi_runs_conceded",
+  "best_bowling_in_match_wickets_taken",
+  "best_bowling_in_match_runs_conceded",
+  "bowling_strike_rate",
+  "bowling_average",
+  "bowling_economy",
+  "column_break_macx",
+  "catches_taken"
+ ],
+ "fields": [
+  {
+   "fieldname": "player",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Player",
+   "options": "Player",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "classification",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Classification",
+   "options": "Classification",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "matches_played",
+   "fieldtype": "Int",
+   "label": "Matches Played",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_break_nnku",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "innings_played",
+   "fieldtype": "Int",
+   "label": "Innings Played",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "outs",
+   "fieldtype": "Int",
+   "label": "Outs",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "not_outs",
+   "fieldtype": "Int",
+   "label": "Not Outs",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_scored",
+   "fieldtype": "Int",
+   "label": "Runs Scored",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_faced",
+   "fieldtype": "Int",
+   "label": "Balls Faced",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_bbra",
+   "fieldtype": "Column Break",
+   "label": "Bowling"
+  },
+  {
+   "default": "0",
+   "fieldname": "balls_bowled",
+   "fieldtype": "Int",
+   "label": "Balls Bowled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "overs_bowled",
+   "fieldtype": "Int",
+   "label": "Overs Bowled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "over_balls_bowled",
+   "fieldtype": "Int",
+   "label": "Over Balls Bowled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "runs_conceded",
+   "fieldtype": "Int",
+   "label": "Runs Conceded",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wickets_taken",
+   "fieldtype": "Int",
+   "label": "Wickets Taken",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bbi_wickets_taken",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Innings (Wickets Taken)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bbi_runs_conceded",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Innings (Runs Conceded)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_macx",
+   "fieldtype": "Column Break",
+   "label": "Fielding"
+  },
+  {
+   "default": "0",
+   "fieldname": "catches_taken",
+   "fieldtype": "Int",
+   "label": "Catches Taken",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "batting_average",
+   "fieldtype": "Float",
+   "label": "Batting Average",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "batting_strike_rate",
+   "fieldtype": "Float",
+   "label": "Batting Strike Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bowling_strike_rate",
+   "fieldtype": "Float",
+   "label": "Bowling Strike Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bowling_average",
+   "fieldtype": "Float",
+   "label": "Bowling Average",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bowling_economy",
+   "fieldtype": "Float",
+   "label": "Bowling Economy",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "maidens_bowled",
+   "fieldtype": "Int",
+   "label": "Maidens Bowled",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "batting_column",
+   "fieldtype": "Column Break",
+   "label": "Batting"
+  },
+  {
+   "default": "0",
+   "fieldname": "fours_scored",
+   "fieldtype": "Int",
+   "label": "Fours Scored",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "sixes_scored",
+   "fieldtype": "Int",
+   "label": "Sixes Scored",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "best_bowling_in_match_wickets_taken",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Match (Wickets Taken)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "best_bowling_in_match_runs_conceded",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Match (Runs Conceded)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "hs_runs_scored",
+   "fieldtype": "Int",
+   "label": "High Score (Runs Scored)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "hs_balls_faced",
+   "fieldtype": "Int",
+   "label": "High Score (Balls Faced)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "hs_not_out",
+   "fieldtype": "Check",
+   "label": "High Score (Not Out)"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-08 03:00:09.107725",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Player Stats",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

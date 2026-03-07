@@ -6,8 +6,11 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "bruh_section",
+  "title",
   "tournament",
   "phase_name",
+  "phase_number",
   "type"
  ],
  "fields": [
@@ -20,19 +23,37 @@
    "reqd": 1
   },
   {
+   "allow_in_quick_entry": 1,
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "\nLeague\nGroup\nKnockout\nPlayoffs"
+  },
+  {
    "fieldname": "tournament",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Tournament",
    "options": "Tournament",
    "reqd": 1,
    "search_index": 1
   },
   {
-   "allow_in_quick_entry": 1,
-   "fieldname": "type",
-   "fieldtype": "Select",
-   "label": "Type",
-   "options": "\nLeague\nGroup\nKnockout\nPlayoffs"
+   "fieldname": "phase_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Phase Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "bruh_section",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
@@ -41,9 +62,13 @@
   {
    "link_doctype": "Tournament Group",
    "link_fieldname": "tournament_phase"
+  },
+  {
+   "link_doctype": "Fixture",
+   "link_fieldname": "tournament_phase"
   }
  ],
- "modified": "2026-03-07 00:16:10.553726",
+ "modified": "2026-03-08 01:48:03.179388",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Phase",
@@ -66,7 +91,9 @@
  "quick_entry": 1,
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title"
 }
