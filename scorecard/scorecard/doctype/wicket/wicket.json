@@ -6,6 +6,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "title",
   "type",
   "innings",
   "batter",
@@ -64,6 +65,7 @@
    "fieldtype": "Int",
    "label": "Runs At",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
   },
   {
@@ -71,13 +73,20 @@
    "fieldtype": "Int",
    "label": "Wickets At",
    "non_negative": 1,
+   "read_only": 1,
    "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-05 00:18:41.528926",
+ "modified": "2026-03-08 15:26:02.319034",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Wicket",
@@ -103,5 +112,6 @@
  "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title"
 }

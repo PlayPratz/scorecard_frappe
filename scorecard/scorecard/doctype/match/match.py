@@ -8,7 +8,6 @@ from frappe.model.document import Document
 class Match(Document):
 
     def validate(self):
-
         # Ensure toss_winner is one of the participanting teams
         if self.fixture and self.toss_winner:
             fixture = frappe.get_doc("Fixture", self.fixture)
@@ -32,7 +31,6 @@ class Match(Document):
                 frappe.throw("Winner must be one of the participating teams!")
 
     def before_save(self):
-
         # Derive loser
         if self.fixture and self.result_winner:
             fixture = frappe.get_doc("Fixture", self.fixture)

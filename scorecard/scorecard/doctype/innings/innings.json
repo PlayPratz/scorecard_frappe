@@ -74,7 +74,6 @@
    "in_list_view": 1,
    "label": "Runs",
    "non_negative": 1,
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -83,7 +82,6 @@
    "fieldtype": "Int",
    "in_list_view": 1,
    "label": "Wickets",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -236,7 +234,6 @@
    "fieldtype": "Int",
    "in_list_view": 1,
    "label": "Balls Bowled",
-   "read_only": 1,
    "reqd": 1
   },
   {
@@ -267,7 +264,7 @@
    "link_fieldname": "innings"
   }
  ],
- "modified": "2026-03-08 02:41:26.176966",
+ "modified": "2026-03-08 15:08:27.629022",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Innings",

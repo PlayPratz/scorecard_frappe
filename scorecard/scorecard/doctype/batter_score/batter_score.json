@@ -9,13 +9,16 @@
   "title",
   "player",
   "innings",
-  "classification",
   "position",
   "section_break_xngv",
   "runs_scored",
   "balls_faced",
   "not_out",
-  "wicket"
+  "wicket",
+  "fours_scored",
+  "sixes_scored",
+  "column_break_rbyu",
+  "batting_strike_rate"
  ],
  "fields": [
   {
@@ -84,13 +87,32 @@
    "read_only": 1
   },
   {
-   "fetch_from": "innings.classification",
-   "fieldname": "classification",
-   "fieldtype": "Link",
-   "label": "Classification",
-   "options": "Classification",
-   "read_only": 1,
+   "default": "0",
+   "fieldname": "fours_scored",
+   "fieldtype": "Int",
+   "label": "Fours Scored",
+   "non_negative": 1,
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "sixes_scored",
+   "fieldtype": "Int",
+   "label": "Sixes Scored",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "batting_strike_rate",
+   "fieldtype": "Float",
+   "label": "Strike Rate",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rbyu",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
@@ -101,7 +123,7 @@
    "link_fieldname": "batter_score"
   }
  ],
- "modified": "2026-03-08 03:06:42.820641",
+ "modified": "2026-03-08 15:19:56.991292",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",

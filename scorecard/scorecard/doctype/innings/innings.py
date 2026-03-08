@@ -42,17 +42,8 @@ class Innings(Document):
         else:
             self.striker_score = self.batter_1_score
 
+        self.overs_bowled = self.balls_bowled // self.balls_per_over
+        self.over_balls_bowled = self.balls_bowled % self.balls_per_over
+
     def swap_strike(self):
         self.striker_slot = (self.striker_slot + 1) % 2
-
-    def increment(self):
-        self.over_balls_bowled += 1
-        if self.over_balls_bowled == self.balls_per_over:
-            self.overs_bowled += 1
-            self.over_balls_bowled = 0
-
-    def decrement(self):
-        self.over_balls_bowled -= 1
-        if self.over_balls_bowled == -1:
-            self.overs_bowled -= 1
-            self.over_balls_bowled = self.balls_per_over - 1

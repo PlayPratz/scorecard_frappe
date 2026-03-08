@@ -10,14 +10,17 @@
   "title",
   "player",
   "innings",
-  "classification",
   "balls_per_over",
   "score_section",
   "balls_bowled",
   "overs_bowled",
   "over_balls_bowled",
   "runs_conceded",
-  "wickets_taken"
+  "wickets_taken",
+  "no_balls_bowled",
+  "wides_bowled",
+  "column_break_mrrx",
+  "bowling_economy"
  ],
  "fields": [
   {
@@ -93,14 +96,6 @@
    "reqd": 1
   },
   {
-   "fetch_from": "innings.classification",
-   "fieldname": "classification",
-   "fieldtype": "Link",
-   "label": "Classification",
-   "options": "Classification",
-   "reqd": 1
-  },
-  {
    "default": "0",
    "fieldname": "balls_bowled",
    "fieldtype": "Int",
@@ -108,6 +103,34 @@
    "label": "Balls Bowled",
    "non_negative": 1,
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "no_balls_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No Balls Bowled",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wides_bowled",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Wides Bowled",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mrrx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bowling_economy",
+   "fieldtype": "Float",
+   "label": "Economy",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -118,7 +141,7 @@
    "link_fieldname": "bowler_score"
   }
  ],
- "modified": "2026-03-08 02:53:30.544037",
+ "modified": "2026-03-08 15:19:59.065035",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Bowler Score",

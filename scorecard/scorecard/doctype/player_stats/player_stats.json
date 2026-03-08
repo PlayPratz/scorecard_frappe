@@ -16,11 +16,12 @@
   "not_outs",
   "runs_scored",
   "balls_faced",
+  "fours_scored",
+  "sixes_scored",
+  "hs_batter_score",
   "hs_runs_scored",
   "hs_balls_faced",
   "hs_not_out",
-  "fours_scored",
-  "sixes_scored",
   "batting_strike_rate",
   "batting_average",
   "column_break_bbra",
@@ -30,10 +31,13 @@
   "maidens_bowled",
   "runs_conceded",
   "wickets_taken",
+  "no_balls_bowled",
+  "wides_bowled",
+  "bbi_bowler_score",
   "bbi_wickets_taken",
   "bbi_runs_conceded",
-  "best_bowling_in_match_wickets_taken",
-  "best_bowling_in_match_runs_conceded",
+  "bbm_wickets_taken",
+  "bbm_runs_conceded",
   "bowling_strike_rate",
   "bowling_average",
   "bowling_economy",
@@ -234,20 +238,6 @@
   },
   {
    "default": "0",
-   "fieldname": "best_bowling_in_match_wickets_taken",
-   "fieldtype": "Int",
-   "label": "Best Bowling In Match (Wickets Taken)",
-   "non_negative": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "best_bowling_in_match_runs_conceded",
-   "fieldtype": "Int",
-   "label": "Best Bowling In Match (Runs Conceded)",
-   "non_negative": 1
-  },
-  {
-   "default": "0",
    "fieldname": "hs_runs_scored",
    "fieldtype": "Int",
    "label": "High Score (Runs Scored)",
@@ -265,12 +255,52 @@
    "fieldname": "hs_not_out",
    "fieldtype": "Check",
    "label": "High Score (Not Out)"
+  },
+  {
+   "default": "0",
+   "fieldname": "no_balls_bowled",
+   "fieldtype": "Int",
+   "label": "No Balls Bowled",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "wides_bowled",
+   "fieldtype": "Int",
+   "label": "Wides Bowled",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "hs_batter_score",
+   "fieldtype": "Link",
+   "label": "High Score",
+   "options": "Batter Score"
+  },
+  {
+   "fieldname": "bbi_bowler_score",
+   "fieldtype": "Link",
+   "label": "Best Bowling In Innings",
+   "options": "Bowler Score"
+  },
+  {
+   "default": "0",
+   "fieldname": "bbm_wickets_taken",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Match (Wickets Taken)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "bbm_runs_conceded",
+   "fieldtype": "Int",
+   "label": "Best Bowling In Match (Runs Conceded)",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-08 03:00:09.107725",
+ "modified": "2026-03-08 15:07:17.987834",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player Stats",
