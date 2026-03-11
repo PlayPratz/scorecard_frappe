@@ -12,6 +12,7 @@
   "batter",
   "bowler",
   "fielder",
+  "fielder_substitute",
   "column_break_pgum",
   "runs_at",
   "wickets_at"
@@ -65,28 +66,37 @@
    "fieldtype": "Int",
    "label": "Runs At",
    "non_negative": 1,
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "wickets_at",
    "fieldtype": "Int",
    "label": "Wickets At",
    "non_negative": 1,
-   "read_only": 1,
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "title",
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Title"
+  },
+  {
+   "default": "0",
+   "fieldname": "fielder_substitute",
+   "fieldtype": "Check",
+   "label": "Substitute"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2026-03-08 15:26:02.319034",
+ "links": [
+  {
+   "link_doctype": "Ball",
+   "link_fieldname": "wicket"
+  }
+ ],
+ "modified": "2026-03-11 20:12:37.360675",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Wicket",

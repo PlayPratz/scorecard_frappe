@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-03 22:08:41.764377",
@@ -35,7 +36,7 @@
    "link_fieldname": "venue"
   }
  ],
- "modified": "2026-03-05 18:52:29.744584",
+ "modified": "2026-03-09 02:36:28.555692",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Venue",

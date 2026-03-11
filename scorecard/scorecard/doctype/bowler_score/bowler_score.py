@@ -4,8 +4,32 @@
 import frappe
 from frappe.model.document import Document
 
+from scorecard.scorecard.doctype.ball.ball import Ball
+
 
 class BowlerScore(Document):
+
+    def process_ball(self, ball: Ball):
+        # Update the balls bowled by the bowler
+        self.balls_bowled += ball.count_for_bowler
+
+        # Update the runs conceded by the bowler
+        self.runs_conceded += ball.bowler_runs
+
+        # Update the count of wickets
+        if ball.wicket:
+            wicket_bowler = frappe.get_value("Wicket", ball.wicket, "bowler")
+            if wicket_bowler == self.player:
+                self.wickets_taken += 1
+
+        # Update the count of bowling extras
+        if ball.bowling_extra == "No Ball":
+            self.no_balls_bowled += 1
+        elif ball.bowling_extra == "Wide":
+            # All runs scored on a wide are counted as a wide
+            self.wides_bowled += ball.bowling_extra_runs
+
+        self.save()
 
     def before_save(self):
         # Update the overs bowled by the bowler
@@ -13,8 +37,8 @@ class BowlerScore(Document):
         self.over_balls_bowled = self.balls_bowled % self.balls_per_over
 
         # Update the economy
-        self.bowling_economy = (
-            self.runs_conceded / self.balls_bowled * self.balls_per_over
+        self.bowling_economy = self.runs_conceded / max(
+            self.balls_bowled * self.balls_per_over, 1
         )
 
         # Update the title

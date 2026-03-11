@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-03 23:12:45.705566",
@@ -35,7 +36,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-05 01:09:10.506603",
+ "modified": "2026-03-09 02:36:28.130898",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Team",

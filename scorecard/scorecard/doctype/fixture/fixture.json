@@ -26,6 +26,7 @@
   "no_ball_penalty",
   "wide_penalty",
   "section_break_dvin",
+  "column_break_jzdg",
   "tournament_group",
   "tournament_phase",
   "tournament",
@@ -145,7 +146,8 @@
    "fieldname": "tournament",
    "fieldtype": "Link",
    "label": "Tournament",
-   "options": "Tournament"
+   "options": "Tournament",
+   "search_index": 1
   },
   {
    "fieldname": "tournament_match_type",
@@ -164,7 +166,8 @@
    "fieldname": "tournament_phase",
    "fieldtype": "Link",
    "label": "Tournament Phase",
-   "options": "Tournament Phase"
+   "options": "Tournament Phase",
+   "search_index": 1
   },
   {
    "fieldname": "classification",
@@ -185,6 +188,10 @@
   {
    "fieldname": "column_break_nqae",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jzdg",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
@@ -195,7 +202,7 @@
    "link_fieldname": "fixture"
   }
  ],
- "modified": "2026-03-08 02:07:46.882147",
+ "modified": "2026-03-10 02:15:15.864438",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Fixture",

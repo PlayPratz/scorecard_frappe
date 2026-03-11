@@ -19,6 +19,8 @@
   "batter_score",
   "batter",
   "non_striker",
+  "runs_at",
+  "wickets_at",
   "scoring_section",
   "runs_scored",
   "is_boundary",
@@ -32,9 +34,30 @@
   "column_break_kdll",
   "fielder",
   "fielder_position",
+  "fielder_substitute",
   "section_break_xghv",
   "comments",
-  "amended_from"
+  "amended_from",
+  "statistics_tab",
+  "delivery_section",
+  "delivery_type",
+  "delivery_speed_type",
+  "delivery_speed",
+  "column_break_jtcs",
+  "line",
+  "length",
+  "stroke_section",
+  "direction_intended",
+  "direction_actual",
+  "timing",
+  "timing_index",
+  "bat_speed",
+  "column_break_yjdh",
+  "bat_contact",
+  "shot_type",
+  "lofted",
+  "switch_hit",
+  "batter_foot"
  ],
  "fields": [
   {
@@ -207,13 +230,6 @@
    "label": "Timestamp"
   },
   {
-   "fieldname": "wicket",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Wicket",
-   "options": "Wicket"
-  },
-  {
    "fieldname": "title",
    "fieldtype": "Data",
    "hidden": 1,
@@ -230,7 +246,6 @@
    "search_index": 1
   },
   {
-   "fetch_from": "innings.striker_score",
    "fieldname": "batter_score",
    "fieldtype": "Link",
    "label": "Batter Score (Striker)",
@@ -248,13 +263,149 @@
    "label": "Fielder Position",
    "options": "\nWicket-Keeper\nBowler\n1st Slip\n2nd Slip\n3rd Slip\n4th Slips\nSlips\nGully\nPoint\nCover Point\nCover\nExtra Cover\nMid-Off\nLong-Off\nMid-On\nLong-On\nMid Wicket\nDeep Mid Wicket\nCow Corner\nSquare Leg\nDeep Square Leg\nFine Leg\nShort Fine Leg",
    "sort_options": 1
+  },
+  {
+   "fieldname": "runs_at",
+   "fieldtype": "Int",
+   "label": "Runs At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wickets_at",
+   "fieldtype": "Int",
+   "label": "Wickets At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "statistics_tab",
+   "fieldtype": "Tab Break",
+   "label": "Statistics"
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "length",
+   "fieldtype": "Select",
+   "label": "Length",
+   "options": "\nShort\nGood\nFull\nThe Slot\nYorker\nFull Toss"
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Select",
+   "label": "Line",
+   "options": "\nOff\nBody\nOn"
+  },
+  {
+   "fieldname": "delivery_type",
+   "fieldtype": "Select",
+   "label": "Delivery Type",
+   "options": "\nStraight\nInswing\nOutswing\nLeg Cutter\nOff Cutter\nLeg Spin\nOff Spin\nLeg Break\nOff Break\nWrong One\nDoosra\nCarrom Ball\nTop Spin\nArm Ball"
+  },
+  {
+   "fieldname": "column_break_jtcs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stroke_section",
+   "fieldtype": "Section Break",
+   "label": "Stroke"
+  },
+  {
+   "fieldname": "direction_intended",
+   "fieldtype": "Select",
+   "label": "Direction (Intended)",
+   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
+  },
+  {
+   "fieldname": "delivery_speed_type",
+   "fieldtype": "Select",
+   "label": "Delivery Speed Type",
+   "options": "\nNormal"
+  },
+  {
+   "fieldname": "delivery_speed",
+   "fieldtype": "Float",
+   "label": "Delivery Speed (km/h)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "direction_actual",
+   "fieldtype": "Select",
+   "label": "Direction (Actual)",
+   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
+  },
+  {
+   "fieldname": "timing",
+   "fieldtype": "Select",
+   "label": "Timing",
+   "options": "\nNormal\nGood\nPerfect\nSweet\nEarly Miss\nEarly\nEarly Edge\nLate Edge\nLate\nLate Miss"
+  },
+  {
+   "fieldname": "bat_speed",
+   "fieldtype": "Float",
+   "label": "Bat Speed (km/h)"
+  },
+  {
+   "fieldname": "timing_index",
+   "fieldtype": "Float",
+   "label": "Timing Index"
+  },
+  {
+   "fieldname": "bat_contact",
+   "fieldtype": "Select",
+   "label": "Bat Contact",
+   "options": "\nTop\nMiddle\nBottom\nTop Edge\nBottom Edge\nToe End"
+  },
+  {
+   "fieldname": "shot_type",
+   "fieldtype": "Select",
+   "label": "Shot Type",
+   "options": "\nLeave\nBlock\nPush\nGlance\nDrive\nFlick\nCut\nSlice\nPull\nHook\nSlog\nSweep\nReverse Sweep\nScoop\nRamp\nSupla\nHelicopter\nFrench Cut"
+  },
+  {
+   "default": "0",
+   "fieldname": "lofted",
+   "fieldtype": "Check",
+   "label": "Lofted"
+  },
+  {
+   "fieldname": "column_break_yjdh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "switch_hit",
+   "fieldtype": "Check",
+   "label": "Switch Hit"
+  },
+  {
+   "fieldname": "batter_foot",
+   "fieldtype": "Select",
+   "label": "Batter Foot",
+   "options": "\nFront\nBack"
+  },
+  {
+   "fieldname": "wicket",
+   "fieldtype": "Link",
+   "label": "Wicket",
+   "options": "Wicket",
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "fielder_substitute",
+   "fieldtype": "Check",
+   "label": "Substitute"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-03-08 02:51:14.932027",
+ "modified": "2026-03-11 20:09:35.103276",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Ball",

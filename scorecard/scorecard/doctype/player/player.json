@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-03 21:18:48.475050",
@@ -10,6 +11,7 @@
   "player_name",
   "short_name",
   "full_name",
+  "cricsheet_name",
   "date_of_birth",
   "section_break_jmuh",
   "is_batter",
@@ -217,6 +219,11 @@
   {
    "fieldname": "section_break_jmuh",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "cricsheet_name",
+   "fieldtype": "Data",
+   "label": "Cricsheet Name"
   }
  ],
  "grid_page_length": 50,
@@ -235,7 +242,7 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-03-08 01:47:27.238257",
+ "modified": "2026-03-10 02:02:56.977662",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player",

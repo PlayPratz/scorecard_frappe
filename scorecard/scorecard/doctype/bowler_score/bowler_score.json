@@ -20,6 +20,7 @@
   "no_balls_bowled",
   "wides_bowled",
   "column_break_mrrx",
+  "maidens_bowled",
   "bowling_economy"
  ],
  "fields": [
@@ -131,6 +132,13 @@
    "fieldtype": "Float",
    "label": "Economy",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "maidens_bowled",
+   "fieldtype": "Int",
+   "label": "Maidens Bowled",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
@@ -141,7 +149,7 @@
    "link_fieldname": "bowler_score"
   }
  ],
- "modified": "2026-03-08 15:19:59.065035",
+ "modified": "2026-03-11 13:02:48.793496",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Bowler Score",

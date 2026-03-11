@@ -35,7 +35,8 @@
   "result_margin_of_victory_2",
   "column_break_zjyx",
   "result_winner",
-  "result_loser"
+  "result_loser",
+  "player_of_the_match"
  ],
  "fields": [
   {
@@ -107,7 +108,8 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Fixture",
-   "options": "Fixture"
+   "options": "Fixture",
+   "search_index": 1
   },
   {
    "fieldname": "toss_section",
@@ -150,6 +152,7 @@
    "label": "Rules"
   },
   {
+   "fetch_from": "fixture.venue",
    "fieldname": "venue",
    "fieldtype": "Link",
    "label": "Venue",
@@ -227,6 +230,12 @@
    "fieldtype": "Link",
    "label": "Team 2",
    "options": "Team"
+  },
+  {
+   "fieldname": "player_of_the_match",
+   "fieldtype": "Link",
+   "label": "Player of the Match",
+   "options": "Player"
   }
  ],
  "grid_page_length": 50,
@@ -237,7 +246,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-08 02:07:35.329068",
+ "modified": "2026-03-11 20:04:49.404009",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

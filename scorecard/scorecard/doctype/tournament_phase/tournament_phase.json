@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-04 17:54:24.457572",
@@ -68,7 +69,7 @@
    "link_fieldname": "tournament_phase"
   }
  ],
- "modified": "2026-03-08 01:48:03.179388",
+ "modified": "2026-03-09 02:36:28.423714",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament Phase",

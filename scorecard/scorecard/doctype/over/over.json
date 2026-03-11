@@ -10,7 +10,16 @@
   "title",
   "innings",
   "over_number",
-  "balls_bowled"
+  "balls_bowled",
+  "balls_per_over",
+  "column_break_inml",
+  "bowler_runs",
+  "is_maiden",
+  "bowler_wickets",
+  "total_runs",
+  "total_wickets",
+  "section_break_qgqz",
+  "bowlers"
  ],
  "fields": [
   {
@@ -46,6 +55,62 @@
    "label": "Balls Bowled",
    "non_negative": 1,
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_inml",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "bowler_runs",
+   "fieldtype": "Int",
+   "label": "Bowler Runs",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_runs",
+   "fieldtype": "Int",
+   "label": "Total Runs",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_maiden",
+   "fieldtype": "Check",
+   "label": "Maiden",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_qgqz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bowlers",
+   "fieldtype": "Table",
+   "label": "Bowlers",
+   "options": "Bowler In Over"
+  },
+  {
+   "default": "0",
+   "fieldname": "bowler_wickets",
+   "fieldtype": "Int",
+   "label": "Bowler Wickets",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_wickets",
+   "fieldtype": "Int",
+   "label": "Total Wickets",
+   "non_negative": 1
+  },
+  {
+   "fetch_from": "innings.balls_per_over",
+   "fieldname": "balls_per_over",
+   "fieldtype": "Int",
+   "label": "Balls Per Over",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -56,7 +121,7 @@
    "link_fieldname": "over"
   }
  ],
- "modified": "2026-03-08 03:04:54.824197",
+ "modified": "2026-03-11 12:33:20.897155",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Over",

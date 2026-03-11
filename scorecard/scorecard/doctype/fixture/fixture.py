@@ -16,13 +16,15 @@ class Fixture(Document):
         # if self.tournament_group:
         #     tournament_group = frappe.get_doc("Tournament Group", self.tournament_group)
         #     match_title.append(tournament_group.group_code)
-        if self.tournament_p:
-            tournament = frappe.get_doc("Tournament", self.tournament)
-            match_title.append(tournament.tournament_name)
+        if self.tournament_phase:
+            tournament = frappe.get_value(
+                "Tournament", self.tournament, "tournament_name"
+            )
+            match_title.append(tournament)
         self.title = ", ".join(match_title)
 
     def validate(self):
-        if self.tournament_group != "":
+        if self.tournament_group:
             tournament_group = frappe.get_doc("Tournament Group", self.tournament_group)
             valid_teams = list(map(lambda x: x.team, tournament_group.teams))
             if self.team_1 not in valid_teams:

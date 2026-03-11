@@ -4,6 +4,8 @@
 import frappe
 from frappe.model.document import Document
 
+from scorecard.scorecard.doctype.ball.ball import Ball
+
 
 class Innings(Document):
 
@@ -27,6 +29,34 @@ class Innings(Document):
             return 0
         else:
             return self.target - self.runs_scored
+
+    def process_ball(self, ball: Ball):
+
+        # Update the runs
+        self.runs += ball.total_runs
+        # if ball.batter_runs % 2 == 1:
+        #     self.swap_strike()
+
+        # Update the wickets
+        if ball.wicket:
+            self.wickets += 1
+
+        # Update the balls bowled
+        self.balls_bowled += ball.count_for_bowler
+
+        # Update bowling extras
+        if ball.bowling_extra == "No Ball":
+            self.extras_no_balls += ball.bowling_extra_runs
+        elif ball.bowling_extra == "Wide":
+            self.extras_wides += ball.bowling_extra_runs
+
+        # Update batting extras
+        if ball.batting_extra == "Bye":
+            self.extras_byes += ball.runs_scored
+        elif ball.batting_extra == "Leg Bye":
+            self.extras_leg_byes += ball.runs_scored
+
+        self.save()
 
     def before_save(self):
         # Set innings title
