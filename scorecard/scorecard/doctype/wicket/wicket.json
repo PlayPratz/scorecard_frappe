@@ -30,6 +30,7 @@
    "allow_in_quick_entry": 1,
    "fieldname": "bowler",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Bowler",
    "options": "Player"
   },
@@ -37,6 +38,7 @@
    "allow_in_quick_entry": 1,
    "fieldname": "fielder",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fielder",
    "options": "Player"
   },
@@ -44,6 +46,7 @@
    "allow_in_quick_entry": 1,
    "fieldname": "batter",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Batter",
    "options": "Player",
    "reqd": 1
@@ -96,7 +99,7 @@
    "link_fieldname": "wicket"
   }
  ],
- "modified": "2026-03-11 20:12:37.360675",
+ "modified": "2026-03-11 20:25:18.315285",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Wicket",

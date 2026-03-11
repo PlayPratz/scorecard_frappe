@@ -41,7 +41,6 @@
   {
    "fieldname": "match",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Match",
    "options": "Match",
    "reqd": 1,
@@ -278,7 +277,7 @@
    "link_fieldname": "innings"
   }
  ],
- "modified": "2026-03-10 01:16:35.520175",
+ "modified": "2026-03-11 20:16:00.373952",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Innings",

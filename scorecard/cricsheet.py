@@ -52,6 +52,7 @@ def add_match(meta, info, innings, description):
             "team_1": team_1,
             "team_2": team_2,
             "overs_per_innings": 20,
+            "balls_per_over": info["balls_per_over"],
         }
     )
     fixture.insert()
@@ -59,10 +60,10 @@ def add_match(meta, info, innings, description):
     toss_winner = team_map[info["toss"]["winner"]]
     toss_elected_to = info["toss"]["decision"].capitalize()
 
-    if info["outcome"]["by"]["runs"]:
+    if "runs" in info["outcome"]["by"]:
         result_type = "Win by Runs"
         margin_of_victory = info["outcome"]["by"]["runs"]
-    elif info["outcome"]["by"]["wickets"]:
+    elif "wickets" in info["outcome"]["by"]:
         result_type = "Win by Wickets"
         margin_of_victory = info["outcome"]["by"]["wickets"]
 
@@ -184,16 +185,11 @@ def create_innings(
             batter = player_map[delivery["batter"]]
             non_striker = player_map[delivery["non_striker"]]
 
-            if not over.bowlers or over.bowlers[-1] != bowler:
-                innings.reload()
-                innings.bowler_score = create_or_return_score(
-                    "Bowler Score", innings, bowler
-                )
-                innings.save()
-
-                over.reload()
-                over.append("bowlers", {"bowler": bowler})
-                over.save()
+            innings.reload()
+            innings.bowler_score = create_or_return_score(
+                "Bowler Score", innings, bowler
+            )
+            innings.save()
 
             batter_score_id = create_or_return_score(
                 "Batter Score", innings, batter, batting_pos
@@ -243,6 +239,9 @@ def create_innings(
                         player_map[cricsheet_name] = fielder
 
                     return player_map[cricsheet_name]
+
+                wicket_fielder = ""
+                wicket_bowler = ""
 
                 match w["kind"]:
                     case "bowled":

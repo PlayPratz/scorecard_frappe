@@ -36,7 +36,7 @@ class Match(Document):
             fixture = frappe.get_doc("Fixture", self.fixture)
             if self.result_winner == fixture.team_1:
                 self.result_loser = fixture.team_2
-            elif self.winner == fixture.team_1:
+            elif self.result_winner == fixture.team_1:
                 self.result_loser = fixture.team_2
 
         # Fix title

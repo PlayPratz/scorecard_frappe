@@ -58,6 +58,34 @@ class Innings(Document):
 
         self.save()
 
+    def unprocess_ball(self, ball: Ball):
+
+        # Revert the runs
+        self.runs -= ball.total_runs
+        # if ball.batter_runs % 2 == 1:
+        #     self.swap_strike()
+
+        # Revert the wickets
+        if ball.wicket:
+            self.wickets -= 1
+
+        # Revert the balls bowled
+        self.balls_bowled -= ball.count_for_bowler
+
+        # Revert bowling extras
+        if ball.bowling_extra == "No Ball":
+            self.extras_no_balls -= ball.bowling_extra_runs
+        elif ball.bowling_extra == "Wide":
+            self.extras_wides -= ball.bowling_extra_runs
+
+        # Revert batting extras
+        if ball.batting_extra == "Bye":
+            self.extras_byes -= ball.runs_scored
+        elif ball.batting_extra == "Leg Bye":
+            self.extras_leg_byes -= ball.runs_scored
+
+        self.save()
+
     def before_save(self):
         # Set innings title
         match = frappe.get_doc("Match", self.match)

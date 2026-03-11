@@ -16,7 +16,7 @@ class Ball(Document):
 
     @property
     def is_legal(self):
-        return self.bowling_extra == ""
+        return not self.bowling_extra
 
     @property
     def count_for_bowler(self):
@@ -29,11 +29,11 @@ class Ball(Document):
     def total_runs(self):
         # The app's user interface ensures that the runs selected
         # by the user are
-        return self.runs_scored + self.bowling_extra_runs
+        return self.batter_runs + self.batting_extra_runs + self.bowling_extra_runs
 
     @property
     def bowler_runs(self):
-        if self.batting_extra == "":
+        if not self.batting_extra:
             # If there is no batting extra, all the runs scored on the ball
             # are debited against the bowler
             return self.total_runs
@@ -44,7 +44,15 @@ class Ball(Document):
 
     @property
     def batter_runs(self):
-        if self.batting_extra == "":
+        if self.batting_extra or self.bowling_extra == "Wide":
+            # In either case, the batter cannot score runs
+            return 0
+        else:
+            return self.runs_scored
+
+    @property
+    def batting_extra_runs(self):
+        if self.batting_extra:
             return self.runs_scored
         else:
             return 0
@@ -104,13 +112,32 @@ class Ball(Document):
         self.update_bowler_stats()
         self.update_batter_stats()
 
+    def on_cancel(self):
+        # This is where the black magic happens
+        self.revert_bowler_score()
+        self.revert_batter_score()
+        self.revert_over_score()
+        self.revert_innings_score()
+        # self.revert_wicket()
+
+        self.revert_bowler_stats()
+        self.revert_batter_stats()
+
     def update_bowler_score(self):
         bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
         bowler_score.process_ball(self)
 
+    def revert_bowler_score(self):
+        bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
+        bowler_score.unprocess_ball(self)
+
     def update_batter_score(self):
         batter_score = frappe.get_doc("Batter Score", self.batter_score)
         batter_score.process_ball(self)
+
+    def revert_batter_score(self):
+        batter_score = frappe.get_doc("Batter Score", self.batter_score)
+        batter_score.unprocess_ball(self)
 
     def update_bowler_stats(self):
         from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
@@ -118,19 +145,39 @@ class Ball(Document):
         bowler_stats = PlayerStats.get_for(self.bowler, self.classification)
         bowler_stats.process_ball_for_bowler(self)
 
+    def revert_bowler_stats(self):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        bowler_stats = PlayerStats.get_for(self.bowler, self.classification)
+        bowler_stats.unprocess_ball_for_bowler(self)
+
     def update_batter_stats(self):
         from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
 
         batter_stats = PlayerStats.get_for(self.batter, self.classification)
         batter_stats.process_ball_for_batter(self)
 
+    def revert_batter_stats(self):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        batter_stats = PlayerStats.get_for(self.batter, self.classification)
+        batter_stats.unprocess_ball_for_batter(self)
+
     def update_over_score(self):
         over = frappe.get_doc("Over", self.over)
         over.process_ball(self)
 
+    def revert_over_score(self):
+        over = frappe.get_doc("Over", self.over)
+        over.unprocess_ball(self)
+
     def update_innings_score(self):
         innings = frappe.get_doc("Innings", self.innings)
         innings.process_ball(self)
+
+    def revert_innings_score(self):
+        innings = frappe.get_doc("Innings", self.innings)
+        innings.unprocess_ball(self)
 
     def update_wicket(self):
         if not self.wicket:

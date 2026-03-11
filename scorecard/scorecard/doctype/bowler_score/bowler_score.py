@@ -31,6 +31,28 @@ class BowlerScore(Document):
 
         self.save()
 
+    def unprocess_ball(self, ball: Ball):
+        # Revert the balls bowled by the bowler
+        self.balls_bowled -= ball.count_for_bowler
+
+        # Revert the runs conceded by the bowler
+        self.runs_conceded -= ball.bowler_runs
+
+        # Revert the count of wickets
+        if ball.wicket:
+            wicket_bowler = frappe.get_value("Wicket", ball.wicket, "bowler")
+            if wicket_bowler == self.player:
+                self.wickets_taken -= 1
+
+        # Revert the count of bowling extras
+        if ball.bowling_extra == "No Ball":
+            self.no_balls_bowled -= 1
+        elif ball.bowling_extra == "Wide":
+            # All runs scored on a wide are counted as a wide
+            self.wides_bowled -= ball.bowling_extra_runs
+
+        self.save()
+
     def before_save(self):
         # Update the overs bowled by the bowler
         self.overs_bowled = self.balls_bowled // self.balls_per_over

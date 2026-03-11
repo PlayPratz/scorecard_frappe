@@ -69,6 +69,7 @@
   {
    "fieldname": "position",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Batting Position",
    "non_negative": 1,
    "reqd": 1
@@ -123,7 +124,7 @@
    "link_fieldname": "batter_score"
   }
  ],
- "modified": "2026-03-08 15:19:56.991292",
+ "modified": "2026-03-11 20:29:46.047062",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",
