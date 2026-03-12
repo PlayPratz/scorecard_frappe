@@ -86,6 +86,9 @@ class Innings(Document):
 
         self.save()
 
+    def swap_strike(self):
+        self.striker_slot = (self.striker_slot + 1) % 2
+
     def before_save(self):
         # Set innings title
         match = frappe.get_doc("Match", self.match)
@@ -103,5 +106,43 @@ class Innings(Document):
         self.overs_bowled = self.balls_bowled // self.balls_per_over
         self.over_balls_bowled = self.balls_bowled % self.balls_per_over
 
-    def swap_strike(self):
-        self.striker_slot = (self.striker_slot + 1) % 2
+    def on_trash(self):
+        print("Bruh 1")
+        self.batter_1_score = ""
+        self.batter_2_score = ""
+        self.bowler_score = ""
+
+        self.save()
+
+        # Cancel all balls
+        ball_id_list = frappe.get_list(
+            "Ball", filters={"innings": self.name}, pluck="name"
+        )
+        for b in ball_id_list:
+            ball = frappe.get_doc("Ball", b)
+            ball.cancel()
+
+        # Delete all balls
+        for b in ball_id_list:
+            frappe.delete_doc("Ball", b)
+
+        # Delete all overs
+        over_id_list = frappe.get_list(
+            "Over", filters={"innings": self.name}, pluck="name"
+        )
+        for o in over_id_list:
+            frappe.delete_doc("Over", o)
+
+        # Delete bowler and batter scores
+        bowler_id_list = frappe.get_list(
+            "Bowler Score", filters={"innings": self.name}, pluck="name"
+        )
+        batter_id_list = frappe.get_list(
+            "Batter Score", filters={"innings": self.name}, pluck="name"
+        )
+        for b in bowler_id_list:
+            frappe.delete_doc("Bowler Score", b)
+        for b in batter_id_list:
+            frappe.delete_doc("Batter Score", b)
+
+        print("Bruh Fin")

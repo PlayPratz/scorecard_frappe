@@ -109,3 +109,11 @@ class BatterScore(Document):
         innings = frappe.get_value("Innings", self.innings, "title")
         player = frappe.get_value("Player", self.player, "short_name")
         self.title = f"({self.position}) {player} in {innings}"
+
+    def on_trash(self):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        batter_stats = PlayerStats.get_for(self.player, self.classification)
+        if batter_stats.hs_batter_score == self.name:
+            batter_stats.hs_batter_score = None
+            batter_stats.save()

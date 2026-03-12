@@ -42,3 +42,11 @@ class Match(Document):
         # Fix title
         if self.fixture:
             self.title = frappe.get_value("Fixture", self.fixture, "title")
+
+    def on_trash(self):
+        # Delete all innings
+        innings_id_list = frappe.get_list(
+            "Innings", filters={"match": self.name}, pluck="name"
+        )
+        for i in innings_id_list:
+            frappe.delete_doc("Innings", i)

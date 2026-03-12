@@ -90,16 +90,10 @@ class BowlerScore(Document):
         player = frappe.get_value("Player", self.player, "short_name")
         self.title = f"{player} in {innings}"
 
-    def increment(self):
-        self.over_balls_bowled += 1
-        if self.over_balls_bowled == self.balls_per_over:
-            self.overs_bowled += 1
-            self.over_balls_bowled = 0
-        self.save()
+    def on_trash(self):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
 
-    def decrement(self):
-        self.over_balls_bowled -= 1
-        if self.over_balls_bowled == -1:
-            self.overs_bowled -= 1
-            self.over_balls_bowled = self.balls_per_over - 1
-        self.save()
+        bowler_stats = PlayerStats.get_for(self.player, self.classification)
+        if bowler_stats.bbi_bowler_score == self.name:
+            bowler_stats.bbi_bowler_score = None
+            bowler_stats.save()

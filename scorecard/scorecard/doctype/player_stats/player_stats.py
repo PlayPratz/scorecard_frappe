@@ -57,11 +57,11 @@ class PlayerStats(Document):
             self.wides_bowled -= ball.bowling_extra_runs
 
         # Update the BBI
-        # current_wickets_taken = frappe.get_value(
-        #     "Bowler Score", ball.bowler_score, "wickets_taken"
-        # )
-        # if current_wickets_taken > self.wickets_taken:
-        #     self.bbi_bowler_score = ball.bowler_score
+        current_wickets_taken = frappe.get_value(
+            "Bowler Score", ball.bowler_score, "wickets_taken"
+        )
+        if current_wickets_taken > self.wickets_taken:
+            self.bbi_bowler_score = ball.bowler_score
 
         self.save()
 

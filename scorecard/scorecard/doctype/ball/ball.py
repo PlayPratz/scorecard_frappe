@@ -157,3 +157,9 @@ class Ball(Document):
         wicket.runs_at = self.runs_at
         wicket.wickets_at = self.wickets_at
         wicket.save()
+
+    def on_trash(self):
+        if not self.wicket:
+            return
+
+        frappe.db.delete("Wicket", {"name": self.wicket})
