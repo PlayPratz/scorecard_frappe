@@ -18,6 +18,7 @@
   "bowler_wickets",
   "total_runs",
   "total_wickets",
+  "powerplay",
   "section_break_qgqz",
   "bowlers"
  ],
@@ -111,6 +112,12 @@
    "fieldtype": "Int",
    "label": "Balls Per Over",
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "powerplay",
+   "fieldtype": "Check",
+   "label": "Powerplay"
   }
  ],
  "grid_page_length": 50,
@@ -121,7 +128,7 @@
    "link_fieldname": "over"
   }
  ],
- "modified": "2026-03-11 12:33:20.897155",
+ "modified": "2026-03-12 02:03:19.246914",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Over",

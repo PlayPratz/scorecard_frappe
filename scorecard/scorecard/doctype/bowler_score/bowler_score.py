@@ -9,6 +9,10 @@ from scorecard.scorecard.doctype.ball.ball import Ball
 
 class BowlerScore(Document):
 
+    @property
+    def classification(self):
+        return frappe.get_value("Innings", self.innings, "classification")
+
     def process_ball(self, ball: Ball):
         # Update the balls bowled by the bowler
         self.balls_bowled += ball.count_for_bowler
@@ -30,6 +34,9 @@ class BowlerScore(Document):
             self.wides_bowled += ball.bowling_extra_runs
 
         self.save()
+
+        # Update career stats
+        self.update_bowler_stats(ball)
 
     def unprocess_ball(self, ball: Ball):
         # Revert the balls bowled by the bowler
@@ -53,6 +60,21 @@ class BowlerScore(Document):
 
         self.save()
 
+        # Revert career stats
+        self.revert_bowler_stats(ball)
+
+    def update_bowler_stats(self, ball: Ball):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        bowler_stats = PlayerStats.get_for(self.player, self.classification)
+        bowler_stats.process_ball_for_bowler(ball)
+
+    def revert_bowler_stats(self, ball: Ball):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        bowler_stats = PlayerStats.get_for(self.player, self.classification)
+        bowler_stats.unprocess_ball_for_bowler(ball)
+
     def before_save(self):
         # Update the overs bowled by the bowler
         self.overs_bowled = self.balls_bowled // self.balls_per_over
@@ -65,7 +87,7 @@ class BowlerScore(Document):
 
         # Update the title
         innings = frappe.get_value("Innings", self.innings, "title")
-        player = frappe.get_value("Player", self.player, "player_name")
+        player = frappe.get_value("Player", self.player, "short_name")
         self.title = f"{player} in {innings}"
 
     def increment(self):

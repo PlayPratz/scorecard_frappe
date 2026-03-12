@@ -31,10 +31,12 @@
    "fieldname": "player",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Player",
    "options": "Player",
    "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "innings",
@@ -42,7 +44,8 @@
    "label": "Innings",
    "options": "Innings",
    "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "section_break_xngv",
@@ -124,7 +127,7 @@
    "link_fieldname": "batter_score"
   }
  ],
- "modified": "2026-03-11 20:29:46.047062",
+ "modified": "2026-03-12 01:48:04.836077",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",

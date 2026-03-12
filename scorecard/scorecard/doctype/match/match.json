@@ -31,11 +31,11 @@
   "lineup_2",
   "result_tab",
   "result_type",
-  "result_margin_of_victory",
-  "result_margin_of_victory_2",
+  "margin_of_victory",
+  "margin_of_victory_2",
   "column_break_zjyx",
-  "result_winner",
-  "result_loser",
+  "winner",
+  "loser",
   "player_of_the_match"
  ],
  "fields": [
@@ -191,31 +191,8 @@
    "options": "\nWin by Runs\nWin by Wickets\nDraw\nTie\nSuper Over\nAbandoned\nForfeited\nCancelled\nAwarded\nConceded"
   },
   {
-   "fieldname": "result_margin_of_victory",
-   "fieldtype": "Int",
-   "label": "Margin of Victory"
-  },
-  {
-   "fieldname": "result_margin_of_victory_2",
-   "fieldtype": "Int",
-   "label": "Secondary Margin of Victory"
-  },
-  {
    "fieldname": "column_break_zjyx",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "result_winner",
-   "fieldtype": "Link",
-   "label": "Winner",
-   "options": "Team"
-  },
-  {
-   "fieldname": "result_loser",
-   "fieldtype": "Link",
-   "label": "Loser",
-   "options": "Team",
-   "read_only": 1
   },
   {
    "fetch_from": "fixture.team_1",
@@ -236,6 +213,29 @@
    "fieldtype": "Link",
    "label": "Player of the Match",
    "options": "Player"
+  },
+  {
+   "fieldname": "winner",
+   "fieldtype": "Link",
+   "label": "Winner",
+   "options": "Team"
+  },
+  {
+   "fieldname": "loser",
+   "fieldtype": "Link",
+   "label": "Loser",
+   "options": "Team",
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_of_victory",
+   "fieldtype": "Int",
+   "label": "Margin of Victory"
+  },
+  {
+   "fieldname": "margin_of_victory_2",
+   "fieldtype": "Int",
+   "label": "Secondary Margin of Victory"
   }
  ],
  "grid_page_length": 50,
@@ -246,7 +246,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-11 20:04:49.404009",
+ "modified": "2026-03-12 01:57:00.987837",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

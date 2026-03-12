@@ -20,24 +20,24 @@ class Match(Document):
         # Ensure victory_margin is not 0 if type is Win
         if (
             self.result_type == "Win by Runs" or self.result_type == "Win by Wickets"
-        ) and self.result_margin_of_victory == 0:
+        ) and self.margin_of_victory == 0:
             frappe.throw("Margin of victory cannot be 0 in case of Win!")
 
-        # Ensure result_winner is one of the participanting teams
-        if self.fixture and self.result_winner:
+        # Ensure winner is one of the participanting teams
+        if self.fixture and self.winner:
             fixture = frappe.get_doc("Fixture", self.fixture)
             teams = [fixture.team_1, fixture.team_2]
-            if self.result_winner not in teams:
+            if self.winner not in teams:
                 frappe.throw("Winner must be one of the participating teams!")
 
     def before_save(self):
         # Derive loser
-        if self.fixture and self.result_winner:
+        if self.fixture and self.winner:
             fixture = frappe.get_doc("Fixture", self.fixture)
-            if self.result_winner == fixture.team_1:
-                self.result_loser = fixture.team_2
-            elif self.result_winner == fixture.team_1:
-                self.result_loser = fixture.team_2
+            if self.winner == fixture.team_1:
+                self.loser = fixture.team_2
+            elif self.winner == fixture.team_1:
+                self.loser = fixture.team_2
 
         # Fix title
         if self.fixture:

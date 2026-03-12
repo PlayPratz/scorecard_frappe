@@ -30,7 +30,8 @@
   "tournament_group",
   "tournament_phase",
   "tournament",
-  "tournament_match_type"
+  "tournament_match_type",
+  "match_number"
  ],
  "fields": [
   {
@@ -192,6 +193,12 @@
   {
    "fieldname": "column_break_jzdg",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "match_number",
+   "fieldtype": "Int",
+   "label": "Match Number",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
@@ -202,7 +209,7 @@
    "link_fieldname": "fixture"
   }
  ],
- "modified": "2026-03-10 02:15:15.864438",
+ "modified": "2026-03-12 00:06:55.902834",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Fixture",

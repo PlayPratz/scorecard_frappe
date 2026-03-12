@@ -31,7 +31,8 @@
    "label": "Player",
    "options": "Player",
    "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "innings",
@@ -39,7 +40,8 @@
    "label": "Innings",
    "options": "Innings",
    "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "score_section",
@@ -149,7 +151,7 @@
    "link_fieldname": "bowler_score"
   }
  ],
- "modified": "2026-03-11 13:02:48.793496",
+ "modified": "2026-03-12 00:14:57.770517",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Bowler Score",

@@ -9,6 +9,10 @@ from scorecard.scorecard.doctype.ball.ball import Ball
 
 class BatterScore(Document):
 
+    @property
+    def classification(self):
+        return frappe.get_value("Innings", self.innings, "classification")
+
     def process_ball(self, ball: Ball):
 
         # Update the balls faced by the batter
@@ -25,14 +29,17 @@ class BatterScore(Document):
                 self.wicket = ball.wicket
 
         # Update the boundaries scored by the batter
-        if ball.is_boundary:
+        if ball.boundary:
             if ball.runs_scored == 4:
                 self.fours_scored += 1
-            elif ball.runs_score == 6:
+            elif ball.runs_scored == 6:
                 self.sixes_scored += 1
 
         # Save the batter score
         self.save()
+
+        # Update career stats
+        self.update_batter_stats(ball)
 
     def unprocess_ball(self, ball: Ball):
 
@@ -50,14 +57,45 @@ class BatterScore(Document):
                 self.wicket = None
 
         # Revert the boundaries scored by the batter
-        if ball.is_boundary:
+        if ball.boundary:
             if ball.runs_scored == 4:
                 self.fours_scored -= 1
-            elif ball.runs_score == 6:
+            elif ball.runs_scored == 6:
                 self.sixes_scored -= 1
 
         # Save the batter score
         self.save()
+
+        # Revert career stats
+        self.revert_batter_stats(ball)
+
+    def update_batter_stats(self, ball: Ball):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        batter_stats = PlayerStats.get_for(self.player, self.classification)
+        batter_stats.process_ball_for_batter(ball)
+
+    def revert_batter_stats(self, ball: Ball):
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        batter_stats = PlayerStats.get_for(self.player, self.classification)
+        batter_stats.unprocess_ball_for_batter(ball)
+
+    def before_insert(self):
+        # Update innings count in career
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        player_stats = PlayerStats.get_for(self.player, self.classification)
+        player_stats.innings_played += 1
+        player_stats.save()
+
+    def after_delete(self):
+        # Revert innings count in career
+        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
+
+        player_stats = PlayerStats.get_for(self.player, self.classification)
+        player_stats.innings_played -= 1
+        player_stats.save()
 
     def before_save(self):
         # Update not_out
@@ -69,5 +107,5 @@ class BatterScore(Document):
 
         # Update the title
         innings = frappe.get_value("Innings", self.innings, "title")
-        player = frappe.get_value("Player", self.player, "player_name")
+        player = frappe.get_value("Player", self.player, "short_name")
         self.title = f"({self.position}) {player} in {innings}"

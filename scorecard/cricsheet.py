@@ -2,8 +2,17 @@
 # For license information, please see license.txt
 
 import frappe
+import datetime
 
 # All the code in this file is about importing data from cricsheet jsons
+
+
+@frappe.whitelist()
+def add_multiple(matches):
+    for m in matches:
+        add_match(m["meta"], m["info"], m["innings"], m["description"])
+
+    return len(matches)
 
 
 @frappe.whitelist()
@@ -42,6 +51,10 @@ def add_match(meta, info, innings, description):
 
     team_map = {cricsheet_team_1: team_1, cricsheet_team_2: team_2}
 
+    match_number = ""
+    if "event" in info and "match_number" in info["event"]:
+        match_number = info["event"]["match_number"]
+
     fixture = frappe.get_doc(
         {
             "doctype": "Fixture",
@@ -53,6 +66,7 @@ def add_match(meta, info, innings, description):
             "team_2": team_2,
             "overs_per_innings": 20,
             "balls_per_over": info["balls_per_over"],
+            "match_number": match_number,
         }
     )
     fixture.insert()
@@ -67,11 +81,11 @@ def add_match(meta, info, innings, description):
         result_type = "Win by Wickets"
         margin_of_victory = info["outcome"]["by"]["wickets"]
 
-    result_winner = team_map[info["outcome"]["winner"]]
-    if result_winner == team_1:
-        result_loser = team_2
-    elif result_winner == team_2:
-        result_loser = team_1
+    winner = team_map[info["outcome"]["winner"]]
+    if winner == team_1:
+        loser = team_2
+    elif winner == team_2:
+        loser = team_1
 
     player_map = {}
 
@@ -88,8 +102,8 @@ def add_match(meta, info, innings, description):
             "toss_elected_to": toss_elected_to,
             "result_type": result_type,
             "margin_of_victory": margin_of_victory,
-            "result_winner": result_winner,
-            "result_loser": result_loser,
+            "winner": winner,
+            "loser": loser,
             "player_of_the_match": player_of_the_match,
         }
     )
@@ -187,12 +201,12 @@ def create_innings(
 
             innings.reload()
             innings.bowler_score = create_or_return_score(
-                "Bowler Score", innings, bowler
+                "Bowler Score", innings.name, bowler
             )
             innings.save()
 
             batter_score_id = create_or_return_score(
-                "Batter Score", innings, batter, batting_pos
+                "Batter Score", innings.name, batter, batting_pos
             )
 
             if (
@@ -202,6 +216,9 @@ def create_innings(
                 batting_pos += 1
 
             runs_scored = delivery["runs"]["total"] - delivery["runs"]["extras"]
+
+            bowling_extra = ""
+            batting_extra = ""
 
             if "extras" in delivery:
                 e = delivery["extras"]
@@ -217,9 +234,6 @@ def create_innings(
                 elif "legbyes" in e:
                     runs_scored += e["legbyes"]
                     batting_extra = "Leg Bye"
-            else:
-                bowling_extra = ""
-                batting_extra = ""
 
             wicket = ""
 
@@ -316,9 +330,9 @@ def create_innings(
     return
 
 
-def create_or_return_score(doctype: str, innings, player, pos=0):
+def create_or_return_score(doctype: str, innings_id: str, player_id: str, pos=0):
     db_score_list = frappe.get_list(
-        doctype, filters={"player": player, "innings": innings.name}, pluck="name"
+        doctype, filters={"player": player_id, "innings": innings_id}, pluck="name"
     )
     if db_score_list:
         return db_score_list[0]
@@ -326,11 +340,210 @@ def create_or_return_score(doctype: str, innings, player, pos=0):
     new_score = frappe.get_doc(
         {
             "doctype": doctype,
-            "innings": innings.name,
-            "player": player,
+            "innings": innings_id,
+            "player": player_id,
             "position": pos,
         }
     )
 
     new_score.insert()
     return new_score.name
+
+
+@frappe.whitelist()
+def add_legacy_match(matches):
+
+    description = matches[0]["description"]
+    home = matches[0]["home"]
+    away = matches[0]["away"]
+    maxOvers = (matches[0]["maxOvers"],)
+    inningsList = matches[0]["inningsList"]
+    toss = matches[0]["toss"]
+    createdAt = matches[0]["createdAt"]
+
+    starts_at = datetime.datetime.fromtimestamp(createdAt / (1000 * 1000))
+
+    toss_elected_to = ""
+    if toss["tossChoice"] == 0:
+        toss_elected_to = "Bat"
+    elif toss["tossChoice"] == 1:
+        toss_elected_to = "Field"
+
+    match = frappe.get_doc(
+        {
+            "doctype": "Match",
+            "classification": "Casual",
+            "title": description,
+            "starts_at": starts_at,
+            "overs_per_innings": maxOvers,
+            # "toss_winner": toss_winner,
+            "toss_elected_to": toss_elected_to,
+        }
+    )
+
+    player_map = {}
+    is_captain = True
+    for p in home["squad"]:
+        if p not in player_map:
+            player = create_or_return_player(p)
+            player_map[p] = player
+        match.append("lineup_1", {"player": player_map[p], "is_captain": is_captain})
+        is_captain = False
+
+    is_captain = True
+    for p in away["squad"]:
+        if p not in player_map:
+            player = create_or_return_player(p)
+            player_map[p] = player
+        match.append("lineup_2", {"player": player_map[p], "is_captain": is_captain})
+        is_captain = False
+
+    match.insert()
+
+    for index, ing in enumerate(inningsList):
+
+        target = ing["target"]
+
+        innings = frappe.get_doc(
+            {
+                "doctype": "Innings",
+                "match": match.name,
+                "innings_number": index + 1,
+                "target": target,
+            }
+        )
+
+        innings.insert()
+
+        for p in ing["battingTeam"]["squad"]:
+            if p not in player_map:
+                player = create_or_return_player(p)
+                player_map[p] = player
+
+        for p in ing["bowlingTeam"]["squad"]:
+            if p not in player_map:
+                player = create_or_return_player(p)
+                player_map[p] = player
+
+        batter_scores_ids = {}
+        for index, b in enumerate(ing["batters"]):
+            batter_score_id = create_or_return_score(
+                "Batter Score", innings.name, player_map[b], index + 1
+            )
+            batter_scores_ids[b] = batter_score_id
+
+        bowler_scores_ids = {}
+        for index, b in enumerate(ing["bowlers"]):
+            bowler_score_id = create_or_return_score(
+                "Bowler Score", innings.name, player_map[b]
+            )
+            bowler_scores_ids[b] = bowler_score_id
+
+        innings.reload()
+        innings.batter_1_score = batter_scores_ids[ing["batter1"]]
+        innings.batter_2_score = batter_scores_ids[ing["batter2"]]
+        innings.save()
+
+        current_over = None
+
+        for b in ing["balls"]:
+            if not current_over or current_over.over_index != b["overIndex"]:
+                current_over = frappe.get_doc(
+                    {
+                        "doctype": "Over",
+                        "innings": innings.name,
+                        "over_number": b["overIndex"] + 1,
+                    }
+                )
+
+                current_over.insert()
+
+            bowler_score_id = bowler_scores_ids[b["bowler"]]
+            innings.reload()
+            innings.bowler_score = bowler_score_id
+            innings.save()
+
+            batter_score_id = batter_scores_ids[b["batter"]]
+            runs_scored = b["runsScored"]
+            boundary = True if runs_scored == 4 or runs_scored == 6 else False
+
+            bowling_extra = None
+            if b["bowlingExtra"] == 0:
+                bowling_extra = "Wide"
+            elif b["bowlingExtra"] == 1:
+                bowling_extra = "No Ball"
+
+            batting_extra = None
+
+            wicket = None
+            if b["wicket"]:
+
+                w = b["wicket"]
+
+                wicket_type = ""
+                wicket_bowler = ""
+                wicket_fielder = ""
+                wicket_batter = player_map[w["batter"]]
+
+                match w["dismissal"]:
+                    case 0:
+                        wicket_type = "Bowled"
+                        wicket_bowler = player_map[w["bowler"]]
+                    case 1:
+                        wicket_type = "LBW"
+                        wicket_bowler = player_map[w["bowler"]]
+                    case 2:
+                        wicket_type = "Hit Wicket"
+                        wicket_bowler = player_map[w["bowler"]]
+                    case 3:
+                        wicket_bowler = player_map[w["bowler"]]
+                        wicket_fielder = player_map[w["fielder"]]
+                        if wicket_bowler == wicket_fielder:
+                            wicket_type = "Caught And Bowled"
+                        else:
+                            wicket_type = "Caught"
+                    case 4:
+                        wicket_type = "Stumped"
+                        wicket_bowler = player_map[w["bowler"]]
+                    case 5:
+                        wicket_type = "Run Out"
+                        wicket_fielder = player_map[w["fielder"]]
+                    case 6:
+                        wicket_type = "Retired Out"
+                        wicket_fielder = player_map[w["fielder"]]
+
+                innings.reload()
+                wicket = frappe.get_doc(
+                    {
+                        "doctype": "Wicket",
+                        "innings": innings.name,
+                        "type": wicket_type,
+                        "batter": wicket_batter,
+                        "bowler": wicket_bowler,
+                        "fielder": wicket_fielder,
+                        "fielder_substitute": False,
+                    }
+                )
+
+                wicket.insert()
+
+            ball = frappe.get_doc(
+                {
+                    "doctype": "Ball",
+                    "innings": innings.name,
+                    "over": current_over.name,
+                    "bowler_score": bowler_score_id,
+                    "batter_score": batter_score_id,
+                    # "non_striker": non_striker,
+                    "runs_scored": runs_scored,
+                    "boundary": boundary,
+                    "bowling_extra": bowling_extra,
+                    "batting_extra": batting_extra,
+                    "wicket": wicket.name if wicket else "",
+                }
+            )
+
+            ball.insert()
+            ball.submit()
+
+    return match

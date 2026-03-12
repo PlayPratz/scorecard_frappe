@@ -113,8 +113,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Short Name",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   },
   {
    "allow_in_quick_entry": 1,
@@ -221,6 +220,7 @@
    "fieldtype": "Section Break"
   },
   {
+   "description": "ex: RG Sharma",
    "fieldname": "cricsheet_name",
    "fieldtype": "Data",
    "label": "Cricsheet Name"
@@ -242,7 +242,7 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-03-10 02:02:56.977662",
+ "modified": "2026-03-12 01:04:40.511507",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player",

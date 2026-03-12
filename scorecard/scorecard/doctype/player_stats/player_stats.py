@@ -80,13 +80,13 @@ class PlayerStats(Document):
                 self.outs += 1
 
         # Update the boundaries scored by the batter
-        if ball.is_boundary:
+        if ball.boundary:
             if ball.runs_scored == 4:
                 self.fours_scored += 1
-            elif ball.runs_score == 6:
+            elif ball.runs_scored == 6:
                 self.sixes_scored += 1
 
-        #  Update the high score
+        # Update the high score
         current_runs_scored = frappe.get_value(
             "Batter Score", ball.batter_score, "runs_scored"
         )
@@ -110,10 +110,10 @@ class PlayerStats(Document):
                 self.outs -= 1
 
         # Update the boundaries scored by the batter
-        if ball.is_boundary:
+        if ball.boundary:
             if ball.runs_scored == 4:
                 self.fours_scored -= 1
-            elif ball.runs_score == 6:
+            elif ball.runs_scored == 6:
                 self.sixes_scored -= 1
 
         # Update the high score
@@ -126,7 +126,6 @@ class PlayerStats(Document):
         self.save()
 
     def before_save(self):
-
         # Update the overs bowled by the bowler
         self.overs_bowled = self.balls_bowled // 6
         self.over_balls_bowled = self.balls_bowled % 6

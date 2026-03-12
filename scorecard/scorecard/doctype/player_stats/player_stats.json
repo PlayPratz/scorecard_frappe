@@ -50,10 +50,12 @@
    "fieldname": "player",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Player",
    "options": "Player",
    "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "classification",
@@ -61,7 +63,8 @@
    "in_list_view": 1,
    "label": "Classification",
    "options": "Classification",
-   "reqd": 1
+   "reqd": 1,
+   "set_only_once": 1
   },
   {
    "default": "0",
@@ -100,6 +103,7 @@
    "default": "0",
    "fieldname": "runs_scored",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Runs Scored",
    "non_negative": 1
   },
@@ -147,6 +151,7 @@
    "default": "0",
    "fieldname": "wickets_taken",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Wickets Taken",
    "non_negative": 1
   },
@@ -306,7 +311,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-11 20:02:56.280639",
+ "modified": "2026-03-12 01:49:31.721110",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player Stats",

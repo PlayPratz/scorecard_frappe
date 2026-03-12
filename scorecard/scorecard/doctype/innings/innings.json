@@ -233,7 +233,6 @@
    "default": "0",
    "fieldname": "balls_bowled",
    "fieldtype": "Int",
-   "in_list_view": 1,
    "label": "Balls Bowled",
    "reqd": 1
   },
@@ -277,7 +276,7 @@
    "link_fieldname": "innings"
   }
  ],
- "modified": "2026-03-11 20:16:00.373952",
+ "modified": "2026-03-12 01:58:26.495892",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Innings",

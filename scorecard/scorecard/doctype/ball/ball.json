@@ -23,7 +23,7 @@
   "wickets_at",
   "scoring_section",
   "runs_scored",
-  "is_boundary",
+  "boundary",
   "bowling_extra",
   "batting_extra",
   "wicket",
@@ -163,12 +163,6 @@
    "in_list_view": 1,
    "label": "Bowling Extra",
    "options": "\nNo Ball\nWide"
-  },
-  {
-   "default": "0",
-   "fieldname": "is_boundary",
-   "fieldtype": "Check",
-   "label": "Boundary"
   },
   {
    "fieldname": "batting_extra",
@@ -399,13 +393,19 @@
    "fieldname": "fielder_substitute",
    "fieldtype": "Check",
    "label": "Substitute"
+  },
+  {
+   "default": "0",
+   "fieldname": "boundary",
+   "fieldtype": "Check",
+   "label": "Boundary"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-03-11 20:09:35.103276",
+ "modified": "2026-03-12 03:29:41.680857",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Ball",

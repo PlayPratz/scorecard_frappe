@@ -11,6 +11,7 @@ class Fixture(Document):
         match_title = []
         # if(self.team_1 and self.team_2):
         # 	match_title.append(self)
+
         if self.description:
             match_title.append(self.description)
         # if self.tournament_group:

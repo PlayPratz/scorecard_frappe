@@ -109,9 +109,6 @@ class Ball(Document):
         self.update_innings_score()
         self.update_wicket()
 
-        self.update_bowler_stats()
-        self.update_batter_stats()
-
     def on_cancel(self):
         # This is where the black magic happens
         self.revert_bowler_score()
@@ -119,9 +116,6 @@ class Ball(Document):
         self.revert_over_score()
         self.revert_innings_score()
         # self.revert_wicket()
-
-        self.revert_bowler_stats()
-        self.revert_batter_stats()
 
     def update_bowler_score(self):
         bowler_score = frappe.get_doc("Bowler Score", self.bowler_score)
@@ -138,30 +132,6 @@ class Ball(Document):
     def revert_batter_score(self):
         batter_score = frappe.get_doc("Batter Score", self.batter_score)
         batter_score.unprocess_ball(self)
-
-    def update_bowler_stats(self):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        bowler_stats = PlayerStats.get_for(self.bowler, self.classification)
-        bowler_stats.process_ball_for_bowler(self)
-
-    def revert_bowler_stats(self):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        bowler_stats = PlayerStats.get_for(self.bowler, self.classification)
-        bowler_stats.unprocess_ball_for_bowler(self)
-
-    def update_batter_stats(self):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        batter_stats = PlayerStats.get_for(self.batter, self.classification)
-        batter_stats.process_ball_for_batter(self)
-
-    def revert_batter_stats(self):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        batter_stats = PlayerStats.get_for(self.batter, self.classification)
-        batter_stats.unprocess_ball_for_batter(self)
 
     def update_over_score(self):
         over = frappe.get_doc("Over", self.over)
