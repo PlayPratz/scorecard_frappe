@@ -109,7 +109,7 @@
    "in_list_view": 1,
    "label": "Fixture",
    "options": "Fixture",
-   "search_index": 1
+   "unique": 1
   },
   {
    "fieldname": "toss_section",
@@ -246,7 +246,7 @@
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-12 01:57:00.987837",
+ "modified": "2026-03-13 22:28:49.965718",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

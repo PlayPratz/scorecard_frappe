@@ -4,10 +4,10 @@
 import frappe
 import datetime
 
-# All the code in this file is about importing data from cricsheet jsons
+# All the code in this file is a REST handler for cricsheet jsons
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def add_multiple(matches):
     for m in matches:
         add_match(m["meta"], m["info"], m["innings"], m["description"])
@@ -15,8 +15,8 @@ def add_multiple(matches):
     return len(matches)
 
 
-@frappe.whitelist()
-def add_match(meta, info, innings, description):
+@frappe.whitelist(methods=["POST"])
+def add_match(meta, info, innings, tournament):
 
     # Create classification
     # The type of match this data file refers to. Currently the possible values are Test, ODI, T20, IT20 (International T20), ODM (One-day match) or MDM (multi-day match).
@@ -52,8 +52,16 @@ def add_match(meta, info, innings, description):
     team_map = {cricsheet_team_1: team_1, cricsheet_team_2: team_2}
 
     match_number = ""
-    if "event" in info and "match_number" in info["event"]:
-        match_number = info["event"]["match_number"]
+    tournament_group = ""
+    description = ""
+
+    if "event" in info:
+        if "group" in info["event"]:
+            tournament_group = info["event"]["group"]
+        if "match_number" in info["event"]:
+            match_number = info["event"]["match_number"]
+        if "stage" in info["event"]:
+            description = info["event"]["stage"]
 
     fixture = frappe.get_doc(
         {
@@ -67,6 +75,8 @@ def add_match(meta, info, innings, description):
             "overs_per_innings": 20,
             "balls_per_over": info["balls_per_over"],
             "match_number": match_number,
+            "group_code": tournament_group,
+            "tournament": tournament,
         }
     )
     fixture.insert()
@@ -184,6 +194,9 @@ def create_innings(
 
     batting_pos = 1
 
+    batter_score_map = {}
+    bowler_score_map = {}
+
     for ov in ing_dict["overs"]:
         over = frappe.get_doc(
             {
@@ -195,27 +208,40 @@ def create_innings(
         over.insert()
 
         for delivery in ov["deliveries"]:
+
+            # Get the bowler_score
             bowler = player_map[delivery["bowler"]]
-            batter = player_map[delivery["batter"]]
-            non_striker = player_map[delivery["non_striker"]]
+            if bowler not in bowler_score_map:
+                bowler_score_map[bowler] = create_or_return_score(
+                    "Bowler Score", innings.name, bowler
+                )
 
             innings.reload()
-            innings.bowler_score = create_or_return_score(
-                "Bowler Score", innings.name, bowler
-            )
+            innings.bowler_score = bowler_score_map[bowler]
             innings.save()
 
-            batter_score_id = create_or_return_score(
-                "Batter Score", innings.name, batter, batting_pos
-            )
+            # Get the batter_score
+            batter = player_map[delivery["batter"]]
+            if batter not in batter_score_map:
+                batter_score_map[batter] = create_or_return_score(
+                    "Batter Score", innings.name, batter, batting_pos
+                )
+            batter_score_id = batter_score_map[batter]
 
+            # Increment current batting_pos
+            # This could probably be done in the upper if condition, but haven't bothered trying
             if (
                 frappe.get_value("Batter Score", batter_score_id, "position")
                 == batting_pos
             ):
                 batting_pos += 1
 
+            # Non striker
+            non_striker = player_map[delivery["non_striker"]]
+
             runs_scored = delivery["runs"]["total"] - delivery["runs"]["extras"]
+
+            # Extras
 
             bowling_extra = ""
             batting_extra = ""
@@ -249,8 +275,10 @@ def create_innings(
                     if cricsheet_name not in player_map:
                         # Substitute
                         fielder_substitute = True
-                        fielder = create_or_return_player(cricsheet_name)
-                        player_map[cricsheet_name] = fielder
+                        if cricsheet_name not in player_map:
+                            player_map[cricsheet_name] = create_or_return_player(
+                                cricsheet_name
+                            )
 
                     return player_map[cricsheet_name]
 
@@ -350,7 +378,7 @@ def create_or_return_score(doctype: str, innings_id: str, player_id: str, pos=0)
     return new_score.name
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def add_legacy_match(matches):
 
     description = matches[0]["description"]
@@ -415,33 +443,33 @@ def add_legacy_match(matches):
 
         innings.insert()
 
-        for p in ing["battingTeam"]["squad"]:
-            if p not in player_map:
-                player = create_or_return_player(p)
-                player_map[p] = player
+        # for p in ing["battingTeam"]["squad"]:
+        #     if p not in player_map:
+        #         player = create_or_return_player(p)
+        #         player_map[p] = player
 
-        for p in ing["bowlingTeam"]["squad"]:
-            if p not in player_map:
-                player = create_or_return_player(p)
-                player_map[p] = player
+        # for p in ing["bowlingTeam"]["squad"]:
+        #     if p not in player_map:
+        #         player = create_or_return_player(p)
+        #         player_map[p] = player
 
-        batter_scores_ids = {}
+        batter_scores_map = {}
         for index, b in enumerate(ing["batters"]):
             batter_score_id = create_or_return_score(
                 "Batter Score", innings.name, player_map[b], index + 1
             )
-            batter_scores_ids[b] = batter_score_id
+            batter_scores_map[b] = batter_score_id
 
-        bowler_scores_ids = {}
+        bowler_scores_map = {}
         for index, b in enumerate(ing["bowlers"]):
             bowler_score_id = create_or_return_score(
                 "Bowler Score", innings.name, player_map[b]
             )
-            bowler_scores_ids[b] = bowler_score_id
+            bowler_scores_map[b] = bowler_score_id
 
         innings.reload()
-        innings.batter_1_score = batter_scores_ids[ing["batter1"]]
-        innings.batter_2_score = batter_scores_ids[ing["batter2"]]
+        innings.batter_1_score = batter_scores_map[ing["batter1"]]
+        innings.batter_2_score = batter_scores_map[ing["batter2"]]
         innings.save()
 
         current_over = None
@@ -458,12 +486,12 @@ def add_legacy_match(matches):
 
                 current_over.insert()
 
-            bowler_score_id = bowler_scores_ids[b["bowler"]]
+            bowler_score_id = bowler_scores_map[b["bowler"]]
             innings.reload()
             innings.bowler_score = bowler_score_id
             innings.save()
 
-            batter_score_id = batter_scores_ids[b["batter"]]
+            batter_score_id = batter_scores_map[b["batter"]]
             runs_scored = b["runsScored"]
             boundary = True if runs_scored == 4 or runs_scored == 6 else False
 

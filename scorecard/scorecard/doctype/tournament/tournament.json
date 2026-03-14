@@ -8,13 +8,17 @@
  "engine": "InnoDB",
  "field_order": [
   "tournament_name",
+  "short_name",
   "classification",
   "host",
   "tournament_series",
-  "teams"
+  "player_of_the_tournament",
+  "teams",
+  "phases"
  ],
  "fields": [
   {
+   "description": "ex: ICC Men's T20 World Cup 2026",
    "fieldname": "tournament_name",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -45,19 +49,30 @@
    "label": "Tournament Series",
    "options": "Tournament Series",
    "search_index": 1
+  },
+  {
+   "fieldname": "phases",
+   "fieldtype": "Table",
+   "label": "Phases",
+   "options": "Tournament Phase"
+  },
+  {
+   "description": "ICC MT20WC 2026",
+   "fieldname": "short_name",
+   "fieldtype": "Data",
+   "label": "Short Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "player_of_the_tournament",
+   "fieldtype": "Link",
+   "label": "Player of the Tournament",
+   "options": "Player"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [
-  {
-   "link_doctype": "Tournament Phase",
-   "link_fieldname": "tournament"
-  },
-  {
-   "link_doctype": "Tournament Group",
-   "link_fieldname": "tournament"
-  },
   {
    "link_doctype": "Tournament Squad",
    "link_fieldname": "tournament"
@@ -67,7 +82,7 @@
    "link_fieldname": "tournament"
   }
  ],
- "modified": "2026-03-09 02:36:28.287693",
+ "modified": "2026-03-13 22:30:35.240215",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Tournament",

@@ -27,11 +27,10 @@
   "wide_penalty",
   "section_break_dvin",
   "column_break_jzdg",
-  "tournament_group",
-  "tournament_phase",
   "tournament",
-  "tournament_match_type",
-  "match_number"
+  "match_number",
+  "group_code",
+  "tournament_phase"
  ],
  "fields": [
   {
@@ -60,6 +59,7 @@
   {
    "fieldname": "starts_at",
    "fieldtype": "Datetime",
+   "in_list_view": 1,
    "label": "Starts At"
   },
   {
@@ -137,13 +137,6 @@
    "label": "Tournament"
   },
   {
-   "fieldname": "tournament_group",
-   "fieldtype": "Link",
-   "label": "Tournament Group",
-   "options": "Tournament Group",
-   "search_index": 1
-  },
-  {
    "fieldname": "tournament",
    "fieldtype": "Link",
    "label": "Tournament",
@@ -151,24 +144,10 @@
    "search_index": 1
   },
   {
-   "fieldname": "tournament_match_type",
-   "fieldtype": "Select",
-   "label": "Type",
-   "options": "\nLeague\nGroup\nKnockout\nQuarter-Final\nSemi-Final\nFinal"
-  },
-  {
    "description": "ex: Match 1, Turf Match, Semi-Final, etc.",
    "fieldname": "description",
    "fieldtype": "Data",
    "label": "Description"
-  },
-  {
-   "fetch_from": "tournament_group.tournament_phase",
-   "fieldname": "tournament_phase",
-   "fieldtype": "Link",
-   "label": "Tournament Phase",
-   "options": "Tournament Phase",
-   "search_index": 1
   },
   {
    "fieldname": "classification",
@@ -199,6 +178,17 @@
    "fieldtype": "Int",
    "label": "Match Number",
    "non_negative": 1
+  },
+  {
+   "fieldname": "tournament_phase",
+   "fieldtype": "Int",
+   "label": "Tournament Phase",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "group_code",
+   "fieldtype": "Data",
+   "label": "Group Code"
   }
  ],
  "grid_page_length": 50,
@@ -209,7 +199,7 @@
    "link_fieldname": "fixture"
   }
  ],
- "modified": "2026-03-12 00:06:55.902834",
+ "modified": "2026-03-13 16:47:57.835302",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Fixture",

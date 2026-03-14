@@ -94,7 +94,7 @@ class BatterScore(Document):
         from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
 
         player_stats = PlayerStats.get_for(self.player, self.classification)
-        player_stats.innings_played -= 1
+        player_stats.innings_played = max(player_stats.innings_played - 1, 0)
         player_stats.save()
 
     def before_save(self):

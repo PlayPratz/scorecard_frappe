@@ -107,7 +107,6 @@ class Innings(Document):
         self.over_balls_bowled = self.balls_bowled % self.balls_per_over
 
     def on_trash(self):
-        print("Bruh 1")
         self.batter_1_score = ""
         self.batter_2_score = ""
         self.bowler_score = ""
@@ -120,7 +119,8 @@ class Innings(Document):
         )
         for b in ball_id_list:
             ball = frappe.get_doc("Ball", b)
-            ball.cancel()
+            if ball.docstatus != 2:
+                ball.cancel()
 
         # Delete all balls
         for b in ball_id_list:
@@ -144,5 +144,3 @@ class Innings(Document):
             frappe.delete_doc("Bowler Score", b)
         for b in batter_id_list:
             frappe.delete_doc("Batter Score", b)
-
-        print("Bruh Fin")

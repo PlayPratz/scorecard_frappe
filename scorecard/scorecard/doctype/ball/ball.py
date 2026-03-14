@@ -159,7 +159,11 @@ class Ball(Document):
         wicket.save()
 
     def on_trash(self):
-        if not self.wicket:
-            return
+        if self.wicket:
+            frappe.db.delete("Wicket", {"name": self.wicket})
 
-        frappe.db.delete("Wicket", {"name": self.wicket})
+        delivery_shot_metrics_id_list = frappe.get_list(
+            "Delivery Shot Metrics", filters={"ball": self.name}, pluck="name"
+        )
+        for dsm in delivery_shot_metrics_id_list:
+            frappe.delete_doc("Delivery Shot Metrics", dsm)

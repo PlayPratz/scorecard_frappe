@@ -37,27 +37,7 @@
   "fielder_substitute",
   "section_break_xghv",
   "comments",
-  "amended_from",
-  "statistics_tab",
-  "delivery_section",
-  "delivery_type",
-  "delivery_speed_type",
-  "delivery_speed",
-  "column_break_jtcs",
-  "line",
-  "length",
-  "stroke_section",
-  "direction_intended",
-  "direction_actual",
-  "timing",
-  "timing_index",
-  "bat_speed",
-  "column_break_yjdh",
-  "bat_contact",
-  "shot_type",
-  "lofted",
-  "switch_hit",
-  "batter_foot"
+  "amended_from"
  ],
  "fields": [
   {
@@ -271,117 +251,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "statistics_tab",
-   "fieldtype": "Tab Break",
-   "label": "Statistics"
-  },
-  {
-   "fieldname": "delivery_section",
-   "fieldtype": "Section Break",
-   "label": "Delivery"
-  },
-  {
-   "fieldname": "length",
-   "fieldtype": "Select",
-   "label": "Length",
-   "options": "\nShort\nGood\nFull\nThe Slot\nYorker\nFull Toss"
-  },
-  {
-   "fieldname": "line",
-   "fieldtype": "Select",
-   "label": "Line",
-   "options": "\nOff\nBody\nOn"
-  },
-  {
-   "fieldname": "delivery_type",
-   "fieldtype": "Select",
-   "label": "Delivery Type",
-   "options": "\nStraight\nInswing\nOutswing\nLeg Cutter\nOff Cutter\nLeg Spin\nOff Spin\nLeg Break\nOff Break\nWrong One\nDoosra\nCarrom Ball\nTop Spin\nArm Ball"
-  },
-  {
-   "fieldname": "column_break_jtcs",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "stroke_section",
-   "fieldtype": "Section Break",
-   "label": "Stroke"
-  },
-  {
-   "fieldname": "direction_intended",
-   "fieldtype": "Select",
-   "label": "Direction (Intended)",
-   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
-  },
-  {
-   "fieldname": "delivery_speed_type",
-   "fieldtype": "Select",
-   "label": "Delivery Speed Type",
-   "options": "\nNormal"
-  },
-  {
-   "fieldname": "delivery_speed",
-   "fieldtype": "Float",
-   "label": "Delivery Speed (km/h)",
-   "non_negative": 1
-  },
-  {
-   "fieldname": "direction_actual",
-   "fieldtype": "Select",
-   "label": "Direction (Actual)",
-   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
-  },
-  {
-   "fieldname": "timing",
-   "fieldtype": "Select",
-   "label": "Timing",
-   "options": "\nNormal\nGood\nPerfect\nSweet\nEarly Miss\nEarly\nEarly Edge\nLate Edge\nLate\nLate Miss"
-  },
-  {
-   "fieldname": "bat_speed",
-   "fieldtype": "Float",
-   "label": "Bat Speed (km/h)"
-  },
-  {
-   "fieldname": "timing_index",
-   "fieldtype": "Float",
-   "label": "Timing Index"
-  },
-  {
-   "fieldname": "bat_contact",
-   "fieldtype": "Select",
-   "label": "Bat Contact",
-   "options": "\nTop\nMiddle\nBottom\nTop Edge\nBottom Edge\nToe End"
-  },
-  {
-   "fieldname": "shot_type",
-   "fieldtype": "Select",
-   "label": "Shot Type",
-   "options": "\nLeave\nBlock\nPush\nGlance\nDrive\nFlick\nCut\nSlice\nPull\nHook\nSlog\nSweep\nReverse Sweep\nScoop\nRamp\nSupla\nHelicopter\nFrench Cut"
-  },
-  {
-   "default": "0",
-   "fieldname": "lofted",
-   "fieldtype": "Check",
-   "label": "Lofted"
-  },
-  {
-   "fieldname": "column_break_yjdh",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0",
-   "fieldname": "switch_hit",
-   "fieldtype": "Check",
-   "label": "Switch Hit"
-  },
-  {
-   "fieldname": "batter_foot",
-   "fieldtype": "Select",
-   "label": "Batter Foot",
-   "options": "\nFront\nBack"
-  },
-  {
    "fieldname": "wicket",
    "fieldtype": "Link",
    "label": "Wicket",
@@ -404,8 +273,13 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
- "modified": "2026-03-12 03:29:41.680857",
+ "links": [
+  {
+   "link_doctype": "Delivery Shot Metrics",
+   "link_fieldname": "ball"
+  }
+ ],
+ "modified": "2026-03-13 16:17:59.176652",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Ball",
@@ -423,6 +297,15 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1
   }
  ],
  "row_format": "Dynamic",

@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-03-13 16:04:24.469410",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ball",
+  "innings",
+  "column_break_rnvm",
+  "bowler_score",
+  "bowler",
+  "batter_score",
+  "batter",
+  "delivery_section",
+  "delivery_type",
+  "delivery_speed_type",
+  "delivery_speed_kmh",
+  "column_break_dcga",
+  "line",
+  "length",
+  "shot_section",
+  "bat_contact",
+  "shot_type",
+  "lofted",
+  "switch_hit",
+  "batter_foot",
+  "column_break_bdbg",
+  "direction_intended",
+  "direction_actual",
+  "timing",
+  "timing_index",
+  "bat_speed_kmh"
+ ],
+ "fields": [
+  {
+   "fieldname": "ball",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Ball",
+   "options": "Ball",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "delivery_type",
+   "fieldtype": "Select",
+   "label": "Delivery Type",
+   "options": "\nStraight\nInswing\nOutswing\nLeg Cutter\nOff Cutter\nLeg Spin\nOff Spin\nLeg Break\nOff Break\nWrong One\nDoosra\nCarrom Ball\nTop Spin\nArm Ball"
+  },
+  {
+   "fieldname": "delivery_speed_type",
+   "fieldtype": "Select",
+   "label": "Delivery Speed Type",
+   "options": "\nNormal\nSlower\nFaster"
+  },
+  {
+   "fieldname": "delivery_speed_kmh",
+   "fieldtype": "Float",
+   "label": "Delivery Speed (km/h)"
+  },
+  {
+   "fieldname": "column_break_dcga",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Select",
+   "label": "Line",
+   "options": "\nOff\nBody\nOn"
+  },
+  {
+   "fieldname": "length",
+   "fieldtype": "Select",
+   "label": "Length",
+   "options": "\nShort\nGood\nFull\nThe Slot\nYorker\nFull Toss"
+  },
+  {
+   "fieldname": "shot_section",
+   "fieldtype": "Section Break",
+   "label": "Shot"
+  },
+  {
+   "fieldname": "bat_contact",
+   "fieldtype": "Select",
+   "label": "Bat Contact",
+   "options": "\nMiddle\nBottom\nTop Edge\nBottom Edge\nToe End"
+  },
+  {
+   "fieldname": "shot_type",
+   "fieldtype": "Select",
+   "label": "Shot Type",
+   "options": "\nLeave\nBlock\nPush\nGlance\nDrive\nFlick\nCut\nSlice\nPull\nHook\nSlog\nSweep\nReverse Sweep\nScoop\nRamp\nSupla\nHelicopter\nFrench Cut"
+  },
+  {
+   "default": "0",
+   "fieldname": "lofted",
+   "fieldtype": "Check",
+   "label": "Lofted"
+  },
+  {
+   "default": "0",
+   "fieldname": "switch_hit",
+   "fieldtype": "Check",
+   "label": "Switch Hit"
+  },
+  {
+   "fieldname": "batter_foot",
+   "fieldtype": "Select",
+   "label": "Batter Foot"
+  },
+  {
+   "fieldname": "column_break_bdbg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "direction_intended",
+   "fieldtype": "Select",
+   "label": "Direction (Intended)",
+   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
+  },
+  {
+   "fieldname": "direction_actual",
+   "fieldtype": "Select",
+   "label": "Direction (Actual)",
+   "options": "\nCover\nMid/Long Off\nStraight\nMid/Long On\nCow Corner\nMid Wicket\nSquare Leg\nFine Leg\nThird Man\nGully\nPoint"
+  },
+  {
+   "fieldname": "timing",
+   "fieldtype": "Select",
+   "label": "Timing",
+   "options": "\nNormal\nGood\nPerfect\nSweet\nEarly Miss\nEarly\nEarly Edge\nLate Edge\nLate\nLate Miss"
+  },
+  {
+   "fieldname": "timing_index",
+   "fieldtype": "Float",
+   "label": "Timing Index"
+  },
+  {
+   "fieldname": "bat_speed_kmh",
+   "fieldtype": "Float",
+   "label": "Bat Speed (km/h)"
+  },
+  {
+   "fetch_from": "ball.batter_score",
+   "fieldname": "batter_score",
+   "fieldtype": "Link",
+   "label": "Batter Score",
+   "options": "Batter Score"
+  },
+  {
+   "fetch_from": "batter_score.player",
+   "fieldname": "batter",
+   "fieldtype": "Link",
+   "label": "Batter",
+   "options": "Player"
+  },
+  {
+   "fetch_from": "ball.bowler_score",
+   "fieldname": "bowler_score",
+   "fieldtype": "Link",
+   "label": "Bowler Score",
+   "options": "Bowler Score"
+  },
+  {
+   "fetch_from": "bowler_score.player",
+   "fieldname": "bowler",
+   "fieldtype": "Link",
+   "label": "Bowler",
+   "options": "Player"
+  },
+  {
+   "fieldname": "column_break_rnvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ball.innings",
+   "fieldname": "innings",
+   "fieldtype": "Link",
+   "label": "Innings",
+   "options": "Innings"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-13 16:39:54.543788",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Delivery Shot Metrics",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
