@@ -9,10 +9,6 @@ from scorecard.scorecard.doctype.ball.ball import Ball
 
 class BatterScore(Document):
 
-    @property
-    def classification(self):
-        return frappe.get_value("Innings", self.innings, "classification")
-
     def process_ball(self, ball: Ball):
 
         # Update the balls faced by the batter
@@ -101,9 +97,11 @@ class BatterScore(Document):
         # Update not_out
         if self.wicket:
             self.not_out = 0
+        else:
+            self.not_out = 1
 
         # Update the strike rate
-        self.batting_strike_rate = self.runs_scored / max(self.balls_faced * 100, 1)
+        self.batting_strike_rate = 100 * self.runs_scored / max(self.balls_faced, 1)
 
         # Update the title
         innings = frappe.get_value("Innings", self.innings, "title")
@@ -117,3 +115,12 @@ class BatterScore(Document):
         if batter_stats.hs_batter_score == self.name:
             batter_stats.hs_batter_score = None
             batter_stats.save()
+
+
+@frappe.whitelist()
+def refresh(*args, **kwargs):
+    refresh_score(frappe.parse_json(kwargs["doc"])["name"])
+
+
+def refresh_score(name):
+    frappe.get_doc("Batter Score", name).save()

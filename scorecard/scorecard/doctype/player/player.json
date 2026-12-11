@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
@@ -13,6 +14,7 @@
   "full_name",
   "cricsheet_name",
   "date_of_birth",
+  "country",
   "section_break_jmuh",
   "is_batter",
   "batting_arm",
@@ -22,21 +24,7 @@
   "bowling_arm",
   "select_xfvm",
   "column_break_vjnm",
-  "is_wicket_keeper",
-  "stats_tab",
-  "bowling_section",
-  "column_break_kswt",
-  "innings_played",
-  "not_outs",
-  "runs_scored",
-  "balls_faced",
-  "column_break_xoqv",
-  "innings_bowled",
-  "balls_bowled",
-  "overs_bowled",
-  "over_balls_bowled",
-  "runs_conceded",
-  "wickets_taken"
+  "is_wicket_keeper"
  ],
  "fields": [
   {
@@ -56,11 +44,6 @@
    "in_list_view": 1,
    "label": "Batting Arm",
    "options": "Left\nRight"
-  },
-  {
-   "fieldname": "bowling_section",
-   "fieldtype": "Section Break",
-   "label": "Career"
   },
   {
    "fieldname": "bowling_arm",
@@ -125,89 +108,6 @@
    "unique": 1
   },
   {
-   "fieldname": "column_break_kswt",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "column_break_xoqv",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0",
-   "fieldname": "innings_played",
-   "fieldtype": "Int",
-   "label": "Innings Played",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "not_outs",
-   "fieldtype": "Int",
-   "label": "Not Outs",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "runs_scored",
-   "fieldtype": "Int",
-   "label": "Runs Scored",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "balls_faced",
-   "fieldtype": "Int",
-   "label": "Balls Faced",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "innings_bowled",
-   "fieldtype": "Int",
-   "label": "Innings Bowled",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "balls_bowled",
-   "fieldtype": "Int",
-   "label": "Balls Bowled",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "overs_bowled",
-   "fieldtype": "Int",
-   "label": "Overs Bowled",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "over_balls_bowled",
-   "fieldtype": "Int",
-   "label": "Over Balls Bowled",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "runs_conceded",
-   "fieldtype": "Int",
-   "label": "Runs Conceded",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fieldname": "wickets_taken",
-   "fieldtype": "Int",
-   "label": "Wickets Taken",
-   "read_only": 1
-  },
-  {
-   "fieldname": "stats_tab",
-   "fieldtype": "Tab Break",
-   "label": "Stats"
-  },
-  {
    "fieldname": "column_break_ngjf",
    "fieldtype": "Column Break"
   },
@@ -224,10 +124,16 @@
    "fieldname": "cricsheet_name",
    "fieldtype": "Data",
    "label": "Cricsheet Name"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [
   {
    "link_doctype": "Player Stats",
@@ -242,7 +148,7 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-03-12 01:04:40.511507",
+ "modified": "2026-12-11 23:15:34.138303",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player",

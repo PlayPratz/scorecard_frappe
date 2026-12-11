@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "allow_rename": 1,
  "autoname": "hash",
  "creation": "2026-03-05 01:17:31.972326",
@@ -132,6 +133,9 @@
    "fetch_from": "fixture.classification",
    "fieldname": "classification",
    "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Classification",
    "options": "Classification",
    "reqd": 1
@@ -240,13 +244,14 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [
   {
    "link_doctype": "Innings",
    "link_fieldname": "match"
   }
  ],
- "modified": "2026-03-13 22:28:49.965718",
+ "modified": "2026-12-11 18:29:25.800584",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Match",

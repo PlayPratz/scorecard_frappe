@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "autoname": "hash",
  "creation": "2026-03-03 23:28:07.053835",
  "doctype": "DocType",
@@ -75,6 +76,7 @@
    "fetch_from": "innings.match",
    "fieldname": "match",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Match",
    "options": "Match",
    "read_only": 1,
@@ -273,13 +275,14 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [
   {
    "link_doctype": "Delivery Shot Metrics",
    "link_fieldname": "ball"
   }
  ],
- "modified": "2026-03-13 16:17:59.176652",
+ "modified": "2026-12-11 22:18:59.100574",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Ball",

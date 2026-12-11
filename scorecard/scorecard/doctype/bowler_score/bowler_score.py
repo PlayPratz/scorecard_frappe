@@ -9,10 +9,6 @@ from scorecard.scorecard.doctype.ball.ball import Ball
 
 class BowlerScore(Document):
 
-    @property
-    def classification(self):
-        return frappe.get_value("Innings", self.innings, "classification")
-
     def process_ball(self, ball: Ball):
         # Update the balls bowled by the bowler
         self.balls_bowled += ball.count_for_bowler
@@ -81,8 +77,8 @@ class BowlerScore(Document):
         self.over_balls_bowled = self.balls_bowled % self.balls_per_over
 
         # Update the economy
-        self.bowling_economy = self.runs_conceded / max(
-            self.balls_bowled * self.balls_per_over, 1
+        self.bowling_economy = (
+            self.balls_per_over * self.runs_conceded / max(self.balls_bowled, 1)
         )
 
         # Update the title
@@ -97,3 +93,12 @@ class BowlerScore(Document):
         if bowler_stats.bbi_bowler_score == self.name:
             bowler_stats.bbi_bowler_score = None
             bowler_stats.save()
+
+
+@frappe.whitelist()
+def refresh(*args, **kwargs):
+    return refresh_score(frappe.parse_json(kwargs["doc"])["name"])
+
+
+def refresh_score(name):
+    frappe.get_doc("Bowler Score", name).save()
