@@ -139,10 +139,6 @@
  "link_display_mode": "Search",
  "links": [
   {
-   "link_doctype": "Player Stats",
-   "link_fieldname": "player"
-  },
-  {
    "link_doctype": "Batter Score",
    "link_fieldname": "player"
   },
@@ -151,8 +147,8 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-12-12 13:26:52.669566",
- "modified_by": "nerurkarpratik@gmail.com",
+ "modified": "2026-12-12 14:26:09.569602",
+ "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Player",
  "naming_rule": "Random",

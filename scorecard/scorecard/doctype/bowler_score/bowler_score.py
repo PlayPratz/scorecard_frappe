@@ -59,18 +59,6 @@ class BowlerScore(Document):
         # Revert career stats
         self.revert_bowler_stats(ball)
 
-    def update_bowler_stats(self, ball: Ball):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        bowler_stats = PlayerStats.get_for(self.player, self.classification)
-        bowler_stats.process_ball_for_bowler(ball)
-
-    def revert_bowler_stats(self, ball: Ball):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        bowler_stats = PlayerStats.get_for(self.player, self.classification)
-        bowler_stats.unprocess_ball_for_bowler(ball)
-
     def before_save(self):
         # Update the overs bowled by the bowler
         self.overs_bowled = self.balls_bowled // self.balls_per_over
@@ -85,14 +73,6 @@ class BowlerScore(Document):
         innings = frappe.get_value("Innings", self.innings, "title")
         player = frappe.get_value("Player", self.player, "short_name")
         self.title = f"{player} in {innings}"
-
-    def on_trash(self):
-        from scorecard.scorecard.doctype.player_stats.player_stats import PlayerStats
-
-        bowler_stats = PlayerStats.get_for(self.player, self.classification)
-        if bowler_stats.bbi_bowler_score == self.name:
-            bowler_stats.bbi_bowler_score = None
-            bowler_stats.save()
 
 
 @frappe.whitelist()
