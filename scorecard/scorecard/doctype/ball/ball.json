@@ -282,14 +282,15 @@
    "link_fieldname": "ball"
   }
  ],
- "modified": "2026-12-11 22:18:59.100574",
- "modified_by": "Administrator",
+ "modified": "2026-12-12 13:13:49.232812",
+ "modified_by": "nerurkarpratik@gmail.com",
  "module": "Scorecard",
  "name": "Ball",
  "naming_rule": "Random",
  "owner": "Administrator",
  "permissions": [
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -299,6 +300,7 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "submit": 1,
    "write": 1
   },
   {

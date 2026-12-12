@@ -2,7 +2,7 @@
 # For license information, please see license.txt
 
 import frappe
-import datetime
+from datetime import datetime
 
 # All the code in this file is a REST handler for cricsheet jsons
 
@@ -151,7 +151,7 @@ def create_or_return_team(team_name):
     return new_team.name
 
 
-def create_or_return_player(cricsheet_name):
+def create_or_return_player(cricsheet_name, legacy_params=None):
     db_player_list = frappe.get_list(
         "Player", filters={"cricsheet_name": cricsheet_name}, pluck="name"
     )
@@ -166,6 +166,11 @@ def create_or_return_player(cricsheet_name):
             "cricsheet_name": cricsheet_name,
         }
     )
+
+    if legacy_params:
+        new_player.batting_arm = "Right" if legacy_params["batArm"] == 1 else "Left"
+        new_player.bowling_arm = "Right" if legacy_params["bowlArm"] == 1 else "Left"
+
     new_player.insert()
     return new_player.name
 
@@ -379,17 +384,25 @@ def create_or_return_score(doctype: str, innings_id: str, player_id: str, pos=0)
 
 
 @frappe.whitelist(methods=["POST"])
-def add_legacy_match(matches):
+def add_legacy_matches(matches, players):
+    result = []
+    for m in matches:
+        res = add_legacy_match(m, players)
+        result.append(res)
 
-    description = matches[0]["description"]
-    home = matches[0]["home"]
-    away = matches[0]["away"]
-    maxOvers = (matches[0]["maxOvers"],)
-    inningsList = matches[0]["inningsList"]
-    toss = matches[0]["toss"]
-    createdAt = matches[0]["createdAt"]
+    return result
 
-    starts_at = datetime.datetime.fromtimestamp(createdAt / (1000 * 1000))
+
+def add_legacy_match(match, players):
+    description = match["description"]
+    home = match["home"]
+    away = match["away"]
+    maxOvers = match["maxOvers"]
+    inningsList = match["inningsList"]
+    toss = match["toss"]
+    createdAt = match["createdAt"]
+
+    starts_at = datetime.fromtimestamp(createdAt / (1000 * 1000))
 
     toss_elected_to = ""
     if toss["tossChoice"] == 0:
@@ -413,7 +426,9 @@ def add_legacy_match(matches):
     is_captain = True
     for p in home["squad"]:
         if p not in player_map:
-            player = create_or_return_player(p)
+            print(p)
+            player_name = next(x for x in players if x["id"] == p)["name"]
+            player = create_or_return_player(player_name)
             player_map[p] = player
         match.append("lineup_1", {"player": player_map[p], "is_captain": is_captain})
         is_captain = False
@@ -421,7 +436,8 @@ def add_legacy_match(matches):
     is_captain = True
     for p in away["squad"]:
         if p not in player_map:
-            player = create_or_return_player(p)
+            player_name = next(x for x in players if x["id"] == p)["name"]
+            player = create_or_return_player(player_name)
             player_map[p] = player
         match.append("lineup_2", {"player": player_map[p], "is_captain": is_captain})
         is_captain = False
@@ -555,6 +571,8 @@ def add_legacy_match(matches):
 
                 wicket.insert()
 
+            timestamp = datetime.fromtimestamp(b["timestamp"] / (1000 * 1000))
+
             ball = frappe.get_doc(
                 {
                     "doctype": "Ball",
@@ -568,6 +586,7 @@ def add_legacy_match(matches):
                     "bowling_extra": bowling_extra,
                     "batting_extra": batting_extra,
                     "wicket": wicket.name if wicket else "",
+                    "timestamp": timestamp,
                 }
             )
 

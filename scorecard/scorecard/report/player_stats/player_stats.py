@@ -13,7 +13,6 @@ def execute(filters: dict | None = None):
     dictionary and should return columns and data. It is called by the framework
     every time the report is refreshed or a filter is updated.
     """
-    print("bruh")
     columns = get_columns()
     data = get_data(filters)
 
@@ -48,106 +47,127 @@ def get_columns() -> list[dict]:
             "fieldname": "player",
             "fieldtype": "Link",
             "options": "Player",
+            "width": 150,
         },
         {
             "label": _("Matches"),
             "fieldname": "matches",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Innings Batted"),
             "fieldname": "innings_batted",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Not Outs"),
             "fieldname": "not_outs",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Runs Scored"),
             "fieldname": "runs_scored",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Balls Faced"),
             "fieldname": "balls_faced",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Batting Strike Rate"),
             "fieldname": "batting_strike_rate",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("Batting Average"),
             "fieldname": "batting_average",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("4s"),
             "fieldname": "fours_scored",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("6s"),
             "fieldname": "sixes_scored",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Innings Bowled"),
             "fieldname": "innings_bowled",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Balls Bowled"),
             "fieldname": "balls_bowled",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Overs Bowled"),
             "fieldname": "overs_bowled",
             "fieldtype": "Data",
+            "width": 50,
         },
         {
             "label": _("Maidens"),
             "fieldname": "maidens_bowled",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Runs Conceded"),
             "fieldname": "runs_conceded",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Wickets Taken"),
             "fieldname": "wickets_taken",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Economy"),
             "fieldname": "bowling_economy",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("Bowling Average"),
             "fieldname": "bowling_average",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("Bowling Strike Rate"),
             "fieldname": "bowling_strike_rate",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("No Balls"),
             "fieldname": "no_balls_bowled",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Wides"),
             "fieldname": "wides_bowled",
             "fieldtype": "Int",
+            "width": 50,
         },
     ]
 
@@ -162,10 +182,11 @@ def get_data(filters: dict | None = None) -> list[list]:
     # players = frappe.get_all("Player", fields=["name", "player_name"])
 
     # Load filters
+    filter = {}
     if filters and filters.get("classification"):
-        classification_filter = {"classification": filters.get("classification")}
-    else:
-        classification_filter = {}
+        filter["classification"] = filters.get("classification")
+    if filters and filters.get("player"):
+        filter["player"] = filters.get("player")
 
     # Load all batter scores
     batter_scores = frappe.get_all(
@@ -178,7 +199,7 @@ def get_data(filters: dict | None = None) -> list[list]:
             "fours_scored",
             "sixes_scored",
         ],
-        filters={**classification_filter},
+        filters=filter,
     )
 
     player_map = {}
@@ -204,7 +225,7 @@ def get_data(filters: dict | None = None) -> list[list]:
             "no_balls_bowled",
             "wides_bowled",
         ],
-        filters={**classification_filter},
+        filters=filter,
     )
 
     for bs in bowler_scores:
@@ -219,7 +240,7 @@ def get_data(filters: dict | None = None) -> list[list]:
         player_map[bs.player]["no_balls_bowled"] += bs.no_balls_bowled
         player_map[bs.player]["wides_bowled"] += bs.wides_bowled
 
-    # Calculate averages, strike rates and economies
+    # Calculate other values
     for player, stats in player_map.items():
         stats["batting_average"] = stats["runs_scored"] / max(
             stats["innings_batted"] - stats["not_outs"], 1
@@ -243,6 +264,25 @@ def get_data(filters: dict | None = None) -> list[list]:
 
         stats["overs_bowled"] = (
             str(stats["balls_bowled"] // 6) + "." + str(stats["balls_bowled"] % 6)
+        )
+
+        # Calculate Matches and Maidens
+        stats["matches"] = len(
+            set(
+                frappe.get_all(
+                    "Player In Match", filters={"player": player}, pluck="parent"
+                )
+            )
+        )
+
+        stats["maidens_bowled"] = len(
+            set(
+                frappe.get_all(
+                    "Over",
+                    filters={"bowler": player, "is_maiden": 1},
+                    pluck="name",
+                )
+            )
         )
 
     data = list(
@@ -280,7 +320,6 @@ def get_data(filters: dict | None = None) -> list[list]:
 def get_empty_record(player):
     return {
         "player": player,
-        "matches": -1,
         "innings_batted": 0,
         "runs_scored": 0,
         "balls_faced": 0,
@@ -290,7 +329,6 @@ def get_empty_record(player):
         "innings_bowled": 0,
         "balls_bowled": 0,
         "overs_bowled": 0.0,
-        "maidens_bowled": -1,
         "runs_conceded": 0,
         "wickets_taken": 0,
         "no_balls_bowled": 0,

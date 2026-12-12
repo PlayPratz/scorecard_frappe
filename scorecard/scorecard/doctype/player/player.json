@@ -22,7 +22,7 @@
   "column_break_ngjf",
   "is_bowler",
   "bowling_arm",
-  "select_xfvm",
+  "bowling_style",
   "column_break_vjnm",
   "is_wicket_keeper"
  ],
@@ -53,13 +53,6 @@
    "options": "Left\nRight"
   },
   {
-   "fieldname": "select_xfvm",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Bowling Style",
-   "options": "Spin\nMedium\nFast"
-  },
-  {
    "fieldname": "basic_section",
    "fieldtype": "Section Break",
    "label": "Basic"
@@ -74,12 +67,14 @@
    "default": "0",
    "fieldname": "is_batter",
    "fieldtype": "Check",
+   "in_standard_filter": 1,
    "label": "Batter"
   },
   {
    "default": "0",
    "fieldname": "is_bowler",
    "fieldtype": "Check",
+   "in_standard_filter": 1,
    "label": "Bowler"
   },
   {
@@ -87,6 +82,7 @@
    "fieldname": "is_wicket_keeper",
    "fieldtype": "Check",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Wicket Keeper"
   },
   {
@@ -129,6 +125,13 @@
    "fieldname": "country",
    "fieldtype": "Data",
    "label": "Country"
+  },
+  {
+   "fieldname": "bowling_style",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bowling Style",
+   "options": "Spin\nMedium\nFast"
   }
  ],
  "grid_page_length": 50,
@@ -148,8 +151,8 @@
    "link_fieldname": "player"
   }
  ],
- "modified": "2026-12-11 23:15:34.138303",
- "modified_by": "Administrator",
+ "modified": "2026-12-12 13:26:52.669566",
+ "modified_by": "nerurkarpratik@gmail.com",
  "module": "Scorecard",
  "name": "Player",
  "naming_rule": "Random",

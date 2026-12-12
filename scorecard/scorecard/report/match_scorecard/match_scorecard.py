@@ -53,16 +53,19 @@ def get_columns() -> list[dict]:
             "fieldname": "player",
             "fieldtype": "Link",
             "options": "Player",
+            "width": 150,
         },
         {
             "label": _("Runs Scored"),
             "fieldname": "runs_scored",
             "fieldtype": "Data",
+            "width": 75,
         },
         {
             "label": _("Balls Faced"),
             "fieldname": "balls_faced",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Wicket"),
@@ -71,51 +74,60 @@ def get_columns() -> list[dict]:
             "options": "Wicket",
         },
         {
-            "label": _("Batting Strike Rate"),
+            "label": _("Strike Rate"),
             "fieldname": "batting_strike_rate",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("4s"),
             "fieldname": "fours_scored",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("6s"),
             "fieldname": "sixes_scored",
             "fieldtype": "Int",
+            "width": 50,
         },
         {
             "label": _("Overs Bowled"),
             "fieldname": "overs_bowled",
             "fieldtype": "Data",
+            "width": 75,
         },
         {
             "label": _("Runs Conceded"),
             "fieldname": "runs_conceded",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
             "label": _("Wickets Taken"),
             "fieldname": "wickets_taken",
             "fieldtype": "Int",
+            "width": 75,
         },
         {
-            "label": _("bowling_economy"),
+            "label": _("Economy"),
             "fieldname": "bowling_economy",
             "fieldtype": "Float",
+            "width": 75,
         },
         {
             "label": _("Batter Score"),
             "fieldname": "batter_score",
             "fieldtype": "Link",
             "options": "Batter Score",
+            "width": 100,
         },
         {
             "label": _("Bowler Score"),
             "fieldname": "bowler_score",
             "fieldtype": "Link",
             "options": "Bowler Score",
+            "width": 100,
         },
     ]
 

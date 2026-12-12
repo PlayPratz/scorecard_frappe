@@ -15,9 +15,9 @@
  "field_order": [
   "title",
   "player",
+  "classification",
   "innings",
   "position",
-  "classification",
   "section_break_xngv",
   "runs_scored",
   "balls_faced",
@@ -146,7 +146,7 @@
    "link_fieldname": "batter_score"
   }
  ],
- "modified": "2026-12-11 22:39:16.814770",
+ "modified": "2026-12-12 11:33:37.438129",
  "modified_by": "Administrator",
  "module": "Scorecard",
  "name": "Batter Score",
