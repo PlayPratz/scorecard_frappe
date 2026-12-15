@@ -7,16 +7,16 @@ from datetime import datetime
 # All the code in this file is a REST handler for cricsheet jsons
 
 
+# @frappe.whitelist(methods=["POST"])
+# def add_multiple(matches):
+#     for m in matches:
+#         add_match(m["meta"], m["info"], m["innings"])
+
+#     return len(matches)
+
+
 @frappe.whitelist(methods=["POST"])
-def add_multiple(matches):
-    for m in matches:
-        add_match(m["meta"], m["info"], m["innings"], m["description"])
-
-    return len(matches)
-
-
-@frappe.whitelist(methods=["POST"])
-def add_match(meta, info, innings, tournament):
+def add_match(meta, info, innings):
 
     # Create classification
     # The type of match this data file refers to. Currently the possible values are Test, ODI, T20, IT20 (International T20), ODM (One-day match) or MDM (multi-day match).
@@ -24,8 +24,18 @@ def add_match(meta, info, innings, tournament):
         "match_type"
     ] == "IT20":
         classification = "T20I"
+    elif info["match_type"] == "ODM":
+        classification = "List A"
+    elif info["match_type"] == "MDM":
+        classification = "FC"
+    elif info["match_type"] == "T20":
+        classification = "T20"
+    elif info["match_type"] == "ODI":
+        classification = "ODI"
+    elif info["match_type"] == "Test":
+        classification = "Test"
     else:
-        frappe.throw("Classification is not T20!")
+        frappe.throw("Classification is out of bounds!")
 
     # Create venue
     venue_id_list = frappe.get_list(
@@ -76,7 +86,6 @@ def add_match(meta, info, innings, tournament):
             "balls_per_over": info["balls_per_over"],
             "match_number": match_number,
             "group_code": tournament_group,
-            "tournament": tournament,
         }
     )
     fixture.insert()
@@ -276,6 +285,8 @@ def create_innings(
                 fielder_substitute = False
 
                 def get_fielder(wmap):
+                    if "fielders" not in wmap:
+                        return ""
                     cricsheet_name = wmap["fielders"][0]["name"]
                     if cricsheet_name not in player_map:
                         # Substitute
@@ -484,6 +495,8 @@ def add_legacy_match(match, players):
             bowler_scores_map[b] = bowler_score_id
 
         innings.reload()
+        print("Bruh")
+        print(batter_scores_map)
         innings.batter_1_score = batter_scores_map[ing["batter1"]]
         innings.batter_2_score = batter_scores_map[ing["batter2"]]
         innings.save()

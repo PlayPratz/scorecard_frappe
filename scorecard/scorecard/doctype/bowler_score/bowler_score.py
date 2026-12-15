@@ -31,9 +31,6 @@ class BowlerScore(Document):
 
         self.save()
 
-        # Update career stats
-        self.update_bowler_stats(ball)
-
     def unprocess_ball(self, ball: Ball):
         # Revert the balls bowled by the bowler
         self.balls_bowled -= ball.count_for_bowler
@@ -55,9 +52,6 @@ class BowlerScore(Document):
             self.wides_bowled -= ball.bowling_extra_runs
 
         self.save()
-
-        # Revert career stats
-        self.revert_bowler_stats(ball)
 
     def before_save(self):
         # Update the overs bowled by the bowler

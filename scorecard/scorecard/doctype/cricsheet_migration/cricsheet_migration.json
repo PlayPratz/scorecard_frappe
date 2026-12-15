@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 13:57:53.334960",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_jauu",
+  "column_break_icko",
+  "description",
+  "column_break_yqlt",
+  "migrated_on",
+  "status",
+  "section_break_ticw",
+  "import_files",
+  "column_break_mnpk",
+  "clear_files",
+  "section_break_hanu",
+  "column_break_gpnx",
+  "files",
+  "start_migration"
+ ],
+ "fields": [
+  {
+   "fieldname": "column_break_icko",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "migrated_on",
+   "fieldtype": "Datetime",
+   "label": "Migrated on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_hanu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_gpnx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "files",
+   "fieldtype": "Table",
+   "label": "Files",
+   "options": "File in Cricsheet Migration",
+   "read_only": 1
+  },
+  {
+   "description": "How this works: First, set a description and save the document. Then, use the \"attachments\" option on the sidebar to attach your Cricsheet JSON files. Once your files are uploaded, click the \"Import Files\" button.",
+   "fieldname": "section_break_jauu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_yqlt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Click this button to import the files that you have uploaded using the \"attach\" option on the sidebar.",
+   "fieldname": "import_files",
+   "fieldtype": "Button",
+   "label": "Import Files",
+   "options": "import_files"
+  },
+  {
+   "depends_on": "eval: doc.files && doc.files.length > 0",
+   "description": "Click this button to clear all files from the below table.",
+   "fieldname": "clear_files",
+   "fieldtype": "Button",
+   "label": "Clear Files",
+   "options": "clear_files"
+  },
+  {
+   "depends_on": "eval: doc.files && doc.status != \"Successful\"",
+   "description": "Once you have verified that everything is in order, click this button to start the migration.",
+   "fieldname": "start_migration",
+   "fieldtype": "Button",
+   "label": "Start Migration",
+   "options": "migrate_files"
+  },
+  {
+   "depends_on": "eval: !doc.__islocal && doc.status != \"Successful\";",
+   "fieldname": "section_break_ticw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_mnpk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nIn Progress\nSuccessful\nError",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-15 17:08:08.817701",
+ "modified_by": "Administrator",
+ "module": "Scorecard",
+ "name": "Cricsheet Migration",
+ "naming_rule": "Random",
+ "owner": "nerurkarpratik@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "description"
+}

@@ -13,9 +13,9 @@ def execute(filters: dict | None = None):
     dictionary and should return columns and data. It is called by the framework
     every time the report is refreshed or a filter is updated.
     """
+
     columns = get_columns()
     data = get_data(filters)
-
     return columns, data
 
 

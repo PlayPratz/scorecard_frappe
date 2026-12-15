@@ -43,6 +43,15 @@ class Match(Document):
         if self.fixture:
             self.title = frappe.get_value("Fixture", self.fixture, "title")
 
+    def on_update(self):
+        if self.has_value_changed("title"):
+            innings = frappe.get_all(
+                "Innings", filters={"match": self.name}, pluck="name"
+            )
+            for i in innings:
+                inn = frappe.get_doc("Innings", i)
+                inn.save()
+
     def on_trash(self):
         # Delete all innings
         innings_id_list = frappe.get_list(

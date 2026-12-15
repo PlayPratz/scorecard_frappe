@@ -106,6 +106,22 @@ class Innings(Document):
         self.overs_bowled = self.balls_bowled // self.balls_per_over
         self.over_balls_bowled = self.balls_bowled % self.balls_per_over
 
+    def on_update(self):
+        if self.has_value_changed("title"):
+            bowl_scores = frappe.get_all(
+                "Bowler Score", filters={"innings": self.name}, pluck="name"
+            )
+            for b in bowl_scores:
+                frappe.get_doc("Bowler Score", b).save()
+            bat_scores = frappe.get_all(
+                "Batter Score", filters={"innings": self.name}, pluck="name"
+            )
+            for b in bat_scores:
+                frappe.get_doc("Batter Score", b).save()
+            overs = frappe.get_all("Over", filters={"innings": self.name}, pluck="name")
+            for o in overs:
+                frappe.get_doc("Over", o).save()
+
     def on_trash(self):
         self.batter_1_score = ""
         self.batter_2_score = ""

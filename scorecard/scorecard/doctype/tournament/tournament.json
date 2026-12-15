@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "allow_import": 1,
  "allow_rename": 1,
  "autoname": "hash",
@@ -57,7 +58,7 @@
    "options": "Tournament Phase"
   },
   {
-   "description": "ICC MT20WC 2026",
+   "description": "ex: ICC MT20WC 2026",
    "fieldname": "short_name",
    "fieldtype": "Data",
    "label": "Short Name",
@@ -72,6 +73,7 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [
   {
    "link_doctype": "Tournament Squad",
@@ -82,8 +84,8 @@
    "link_fieldname": "tournament"
   }
  ],
- "modified": "2026-03-13 22:30:35.240215",
- "modified_by": "Administrator",
+ "modified": "2026-12-12 15:17:11.468174",
+ "modified_by": "nerurkarpratik@gmail.com",
  "module": "Scorecard",
  "name": "Tournament",
  "naming_rule": "Random",

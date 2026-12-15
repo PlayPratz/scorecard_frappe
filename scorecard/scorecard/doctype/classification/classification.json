@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_bulk_edit": 1,
  "allow_rename": 1,
  "autoname": "field:code",
  "creation": "2026-03-06 01:10:42.868864",
@@ -7,6 +8,7 @@
  "engine": "InnoDB",
  "field_order": [
   "code",
+  "classification_name",
   "parent_classification"
  ],
  "fields": [
@@ -24,13 +26,22 @@
    "fieldtype": "Link",
    "label": "Parent Classification",
    "options": "Classification"
+  },
+  {
+   "fieldname": "classification_name",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Classification Name"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-03-06 01:14:56.808511",
- "modified_by": "Administrator",
+ "modified": "2026-12-12 15:18:36.496268",
+ "modified_by": "nerurkarpratik@gmail.com",
  "module": "Scorecard",
  "name": "Classification",
  "naming_rule": "By fieldname",

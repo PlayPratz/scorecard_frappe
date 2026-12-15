@@ -9,23 +9,37 @@ class Fixture(Document):
 
     def before_save(self):
         match_title = []
-        # if(self.team_1 and self.team_2):
-        # 	match_title.append(self)
 
-        if self.description:
-            match_title.append(self.description)
-        # if self.tournament_group:
-        #     tournament_group = frappe.get_doc("Tournament Group", self.tournament_group)
-        #     match_title.append(tournament_group.group_code)
+        if self.team_1 and self.team_2:
+            team_1_code = frappe.get_value("Team", self.team_1, "code")
+            team_2_code = frappe.get_value("Team", self.team_2, "code")
+            match_title.append(f"{team_1_code} v {team_2_code}")
 
         if self.match_number:
             match_title.append(f"Match {self.match_number}")
+
+        if self.description:
+            match_title.append(self.description)
+
+        # if self.tournament_group:
+        #     tournament_group = frappe.get_doc("Tournament Group", self.tournament_group)
+        #     match_title.append(tournament_group.group_code)
 
         if self.tournament:
             tournament = frappe.get_value("Tournament", self.tournament, "short_name")
             match_title.append(tournament)
 
         self.title = ", ".join(match_title)
+
+    def on_update(self):
+        if self.has_value_changed("title"):
+            # Update all cricket_match
+            matches = frappe.get_all(
+                "Match", filters={"fixture": self.name}, pluck="name"
+            )
+            for m in matches:
+                match = frappe.get_doc("Match", m)
+                match.save()
 
     # def validate(self):
     # if self.tournament_group:

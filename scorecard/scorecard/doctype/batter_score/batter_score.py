@@ -34,9 +34,6 @@ class BatterScore(Document):
         # Save the batter score
         self.save()
 
-        # Update career stats
-        self.update_batter_stats(ball)
-
     def unprocess_ball(self, ball: Ball):
 
         # Revert the balls faced by the batter
@@ -61,9 +58,6 @@ class BatterScore(Document):
 
         # Save the batter score
         self.save()
-
-        # Revert career stats
-        self.revert_batter_stats(ball)
 
     def before_save(self):
         # Update not_out

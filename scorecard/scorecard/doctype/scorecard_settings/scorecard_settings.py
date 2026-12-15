@@ -24,7 +24,7 @@ def refresh_scores(*args, **kwargs):
     # Refresh batter scores
     for index, bs in enumerate(batter_scores):
         frappe.publish_progress(
-            percent=100 * (index) / total,
+            percent=max(100 * (index), 1) / total,
             title=title,
             description="Refreshing Batter Scores, please wait...",
         )
@@ -35,7 +35,7 @@ def refresh_scores(*args, **kwargs):
     # Refresh bowler scores
     for index, bs in enumerate(bowler_scores):
         frappe.publish_progress(
-            percent=100 * (len(batter_scores) + index + 1) / total,
+            percent=100 * max((len(batter_scores) + index), 1) / total,
             title=title,
             description="Refreshing Bowler Scores, please wait...",
         )
